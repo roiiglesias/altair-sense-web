@@ -49,6 +49,9 @@ export default function Footer() {
             <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm text-as-cream/75 hover:text-as-lime transition">
               <Linkedin size={16} /> LinkedIn
             </a>
+            <a href="https://retailconnect.substack.com" target="_blank" rel="noopener" className="flex items-center gap-2 text-sm text-as-cream/75 hover:text-as-lime transition mt-3">
+              <ExternalLink size={16} /> {pick('RetailConnect (newsletter)', 'RetailConnect (newsletter)')}
+            </a>
             <div className="flex flex-wrap gap-3 mt-5">
               <button
                 onClick={openQuickContact}

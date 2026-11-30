@@ -201,6 +201,14 @@ export default function AcercaDe() {
             >
               {pick('Ver perfil de LinkedIn', 'View LinkedIn profile')} ↗
             </a>
+            <a
+              href="https://retailconnect.substack.com"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 mt-6 ml-6 text-sm font-bold text-as-moss hover:text-as-black transition"
+            >
+              {pick('Roi escribe en RetailConnect', 'Roi writes RetailConnect')} ↗
+            </a>
           </div>
             </div>
           </div>

@@ -29,7 +29,7 @@ async function fetchRows(table, fields) {
     return r.ok ? JSON.parse((await r.text()).replace(/\/downloads\/altair-sense-/g, '/downloads/nuvsense-').replace(/Altair Sense(?!, S\.L\.)/g, 'NUVsense').replace(/https:\/\/lumen\.galernai\.com/g, 'https://lumen.nuvsense.com').replace(/https:\/\/(www\.)?galernai\.com/g, 'https://www.nuvsense.com').replace(/Galernai(?!\.com)/g, 'NUVsense')) : []
   } catch { return [] }
 }
-const news = await fetchRows('news_posts', 'slug,title_es,title_en,excerpt_es,excerpt_en,body_es,body_en,published_at,cover_image_url')
+const news = await fetchRows('news_posts', 'slug,title_es,title_en,excerpt_es,excerpt_en,body_es,body_en,published_at,cover_image_url&order=published_at.desc.nullslast')
 const kb = await fetchRows('kb_articles', 'slug,title_es,title_en,summary_es,summary_en,body_es,body_en,category,author,published_at,created_at,cover_image_url,cover_alt_es,cover_alt_en&order=published_at.desc.nullslast')
 const authorLd = (name) => (name && name !== 'Equipo NUVsense' ? { '@type': 'Person', name, worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE } } : { '@type': 'Organization', name: 'NUVsense', url: SITE })
 const fmtDate = (d, lang, long = true) => (d ? new Date(d).toLocaleDateString(lang === 'en' ? 'en-GB' : 'es-ES', { day: long ? 'numeric' : '2-digit', month: long ? 'long' : 'short', year: 'numeric' }) : '')
@@ -94,7 +94,10 @@ function buildPages(lang) {
       'NUVsense: a team of professionals with experience in AV Pro, digital signage, retail media and DOOH, creators of the Connected Retail Strategy (CRS) methodology.'),
     L('Un equipo con experiencia en AV Pro y Digital Signage', 'A team with experience in AV Pro and Digital Signage'),
     [['p', L('Roi Iglesias es creador de la metodología Connected Retail Strategy (CRS), desarrollada en marzo de 2025. De CRS nació NUVsense, con Lumen como plataforma y cerebro matriz al servicio del retail y otros entornos físicos.',
-      'Roi Iglesias is the creator of the Connected Retail Strategy (CRS) methodology, developed in March 2025. NUVsense was born from CRS, with Lumen as the platform and core brain serving retail and other physical environments.')]])
+      'Roi Iglesias is the creator of the Connected Retail Strategy (CRS) methodology, developed in March 2025. NUVsense was born from CRS, with Lumen as the platform and core brain serving retail and other physical environments.')],
+     ['p', L('Roi Iglesias escribe en RetailConnect, su newsletter sobre retail físico, pantallas e IA en tienda.', 'Roi Iglesias writes RetailConnect, his newsletter on physical retail, screens and in-store AI.')],
+     ['html', '<p><a href="https://retailconnect.substack.com">RetailConnect</a></p>']],
+    [{ '@context': 'https://schema.org', '@type': 'Person', name: 'Roi Iglesias', url: 'https://www.linkedin.com/in/roiiglesiasvidal/', jobTitle: 'CEO', worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE }, sameAs: ['https://www.linkedin.com/in/roiiglesiasvidal/', 'https://retailconnect.substack.com'] }])
 
   add('/partners', L('Partners', 'Partners'),
     L('Ecosistema de partners tecnológicos de NUVsense en digital signage, retail media y retail tech.', "NUVsense's technology partner ecosystem in digital signage, retail media and retail tech."),
@@ -224,6 +227,7 @@ ${E.sec}
 ## Empresa
 - [Nosotros](${SITE}/nosotros): equipo, metodología CRS y alianzas estratégicas
 - [Partners](${SITE}/partners)
+- [RetailConnect](https://retailconnect.substack.com): newsletter de Roi Iglesias sobre retail físico, pantallas e IA en tienda
 - [Contacto](${SITE}/contacto)
 
 ## Contenido
@@ -243,6 +247,7 @@ ${N.sec}
 ### Company
 - [About](${SITE}/en/about)
 - [Partners](${SITE}/en/partners)
+- [RetailConnect](https://retailconnect.substack.com): Roi Iglesias's newsletter on physical retail, screens and in-store AI
 - [Contact](${SITE}/en/contact)
 
 ### Content
