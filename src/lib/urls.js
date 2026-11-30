@@ -22,7 +22,9 @@ export const KB_EN_SLUGS = {
   'carteleria-digital-sala-espera-clinica': 'clinic-waiting-room-digital-signage',
   'carteleria-digital-perfumerias-belleza-2026': 'digital-signage-perfumeries-beauty-2026',
   'desplegar-pantallas-decenas-tiendas-que-falla-y-como-se-prepara': 'rolling-out-screens-dozens-of-stores-what-goes-wrong-how-to-prepare',
-  'pantallas-centros-salud-hospitales-experiencia-paciente-hl7': 'screens-health-centres-hospitals-patient-experience-hl7'
+  'pantallas-centros-salud-hospitales-experiencia-paciente-hl7': 'screens-health-centres-hospitals-patient-experience-hl7',
+  'retorno-carteleria-digital-tienda': 'how-to-measure-return-on-digital-signage-in-store',
+  'que-incluir-sla-mantenimiento-digital-signage': 'what-to-include-digital-signage-maintenance-contract-sla'
 }
 
 const ES_FROM_EN = Object.fromEntries(Object.entries(EN_SLUGS).map(([es, en]) => [en, es]))
