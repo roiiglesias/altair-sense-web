@@ -24,6 +24,14 @@ export const KB_EN_SLUGS = {
   'desplegar-pantallas-decenas-tiendas-que-falla-y-como-se-prepara': 'rolling-out-screens-dozens-of-stores-what-goes-wrong-how-to-prepare',
   'pantallas-centros-salud-hospitales-experiencia-paciente-hl7': 'screens-health-centres-hospitals-patient-experience-hl7',
   'retorno-carteleria-digital-tienda': 'how-to-measure-return-on-digital-signage-in-store',
+  'mantenimiento-pantallas-tienda-correctivo-preventivo-predictivo': 'maintenance-in-store-screens-corrective-preventive-predictive',
+  'checklist-homologacion-pantallas-conectadas-tienda': 'qualification-checklist-connected-screens-store',
+  'como-elegir-cms-digital-signage-retail': 'how-to-choose-digital-signage-cms-retail',
+  'carteleria-digital-parafarmacia-farmacia-que-puede-decir': 'digital-signage-parapharmacy-pharmacy-what-can-it-say',
+  'carteleria-digital-supermercados-retail-media-mantenimiento': 'digital-signage-supermarkets-retail-media-maintenance',
+  'carteleria-digital-opticas-que-puede-ensenar-pantalla': 'digital-signage-opticians-what-can-a-screen-show',
+  'precio-estanteria-pantalla-caja-rebajas-precio-de-referencia': 'one-price-shelf-screen-till-sales-reference-price',
+  'retail-media-tienda-medicion-iab-europe-footfall-pantalla-encendida': 'in-store-retail-media-measurement-iab-europe-footfall-screen-on',
   'que-incluir-sla-mantenimiento-digital-signage': 'what-to-include-digital-signage-maintenance-contract-sla'
 }
 
