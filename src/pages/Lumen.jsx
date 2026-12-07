@@ -98,6 +98,44 @@ export default function Lumen() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <Eyebrow tone="moss">{pick('Lumen en acción', 'Lumen in action')}</Eyebrow>
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl text-as-black mt-3 max-w-2xl">
+            {pick('Del mapa del parque instalado al cumplimiento de SLA', 'From the installed-base map to SLA compliance')}
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-8 mt-12">
+            {[
+              ['/lumen-mapa.webp', pick('Mapa del parque instalado', 'Installed-base map'),
+                pick('Ubicaciones con equipos instalados y en garantía, con el inventario de cada una a un clic.', 'Locations with installed equipment under warranty, with each one’s inventory a click away.'),
+                pick('Captura de Lumen: mapa de España con las ubicaciones que tienen equipos instalados', 'Lumen screenshot: map of Spain with locations that have installed equipment')],
+              ['/lumen-incidencias.webp', pick('Incidencias y cumplimiento de SLA', 'Incidents and SLA compliance'),
+                pick('Incidencias abiertas, cumplimiento de SLA, backlog y tickets caducados, con filtros por sector, ciudad, prioridad y origen.', 'Open incidents, SLA compliance, backlog and expired tickets, with filters by sector, city, priority and origin.'),
+                pick('Captura de Lumen: panel de incidencias con indicadores de SLA y filtros', 'Lumen screenshot: incident dashboard with SLA indicators and filters')]
+            ].map(([src, title, body, alt]) => (
+              <figure key={src} className="m-0">
+                <div className="rounded-2xl overflow-hidden border border-as-stone shadow-xl shadow-as-black/10 bg-as-black">
+                  <div className="flex items-center gap-1.5 px-4 py-2.5 bg-as-black/95">
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                    <span className="ml-3 text-[11px] tracking-wide text-as-cream/45">lumen.nuvsense.com</span>
+                  </div>
+                  <img src={src} alt={alt} width="1800" height="975" loading="lazy" className="block w-full h-auto" />
+                </div>
+                <figcaption className="mt-4">
+                  <h3 className="font-display font-extrabold text-lg text-as-black">{title}</h3>
+                  <p className="text-sm text-as-black/60 leading-relaxed mt-1">{body}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-8 text-xs text-as-black/45">
+            {pick('Capturas del entorno de demostración de Lumen, con datos sintéticos.', 'Screenshots of the Lumen demo environment, with synthetic data.')}
+          </p>
+        </div>
+      </section>
+
       <section className="bg-as-black text-as-cream py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-14 items-start">
           <div>

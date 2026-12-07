@@ -129,7 +129,7 @@ function buildPages(lang) {
     L('Tecnología en la que confiamos', 'Technology we trust'),
     [['p', L('Trabajamos con un ecosistema de partners tecnológicos de primer nivel para llevar digital signage, retail media y retail tech a cada sector. Lumen es nuestra capa y ayuda a orquestar las mejores soluciones: sobre ella se apoya todo el ecosistema (hardware, CMS y modelos de IA). Elegimos por proyecto, no por catálogo.', 'We work with a first-tier technology partner ecosystem to bring digital signage, retail media and retail tech to every sector. Lumen is our layer and helps orchestrate the best solutions: the whole ecosystem (hardware, CMS and AI models) rests on it. We choose by project, not by catalogue.')],
       ['h2', L('Ecosistema de partners', 'Partner ecosystem')],
-      ['ul', ['Navori Labs', 'Visiotech', 'Hisense', 'Unilumin', 'Hikvision', 'Milesight', 'Flame Analytics', 'Visualart']],
+      ['ul', ['Navori Labs', 'TCL', 'Sony', 'LG', 'Philips', 'Hisense', 'Unilumin', 'Hikvision', 'Milesight', 'Flame Analytics']],
       ['html', `<p><a href="${urlPath('/lumen', lang)}">Lumen</a> · <a href="${urlPath('/servicios', lang)}">${L('Servicios técnicos', 'Technical services')}</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]])
 
   add('/contacto', L('Contacto', 'Contact'),

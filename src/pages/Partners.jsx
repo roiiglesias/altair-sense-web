@@ -9,13 +9,15 @@ import Seo from '../components/Seo.jsx'
 // carpeta public/partners/.
 const CORE_PARTNERS = [
   { name: 'Navori Labs', logo: '/partners/navori-labs.png', w: 171, h: 29 },
-  { name: 'Visiotech', logo: '/partners/visiotech.png', w: 90, h: 54 },
+  { name: 'TCL', logo: '/partners/tcl.png', w: 96, h: 30 },
+  { name: 'Sony', logo: '/partners/sony.png', w: 147, h: 26 },
+  { name: 'LG', logo: '/partners/lg.png', w: 98, h: 38 },
+  { name: 'Philips', logo: '/partners/philips.png', w: 125, h: 23 },
   { name: 'Hisense', logo: '/partners/hisense.png', w: 173, h: 29 },
   { name: 'Unilumin', logo: '/partners/unilumin.png', w: 166, h: 30 },
   { name: 'Hikvision', logo: '/partners/hikvision.png', w: 190, h: 24 },
   { name: 'Milesight', logo: '/partners/milesight.png', w: 134, h: 37 },
-  { name: 'Flame Analytics', logo: '/partners/flame-analytics.png', w: 158, h: 31 },
-  { name: 'Visualart', logo: '/partners/visualart.png', w: 190, h: 22 }
+  { name: 'Flame Analytics', logo: '/partners/flame-analytics.png', w: 158, h: 31 }
 ]
 
 export default function Partners() {
