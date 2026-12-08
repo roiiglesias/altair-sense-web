@@ -1,0 +1,35 @@
+# Redespliega la web cuando cambia el contenido publicado en Supabase (guías y noticias).
+# El prerender lee Supabase en el build; este flujo detecta cambios y hace un commit con el hash,
+# lo que dispara el despliegue de Vercel. Se ejecuta cada hora y a mano (workflow_dispatch).
+name: Content sync
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calcular hash del contenido publicado
+        env:
+          SB_URL: https://reprfnnjrtnmirdorpra.supabase.co
+          SB_KEY: sb_publishable_yJgWRaPZiM48EM50AeWUAg_SPQ_BOUu
+        run: |
+          set -e
+          for t in kb_articles news_posts; do
+            curl -sf "$SB_URL/rest/v1/$t?select=*&is_published=eq.true&order=slug" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" > "/tmp/$t.json"
+          done
+          cat /tmp/kb_articles.json /tmp/news_posts.json | sha256sum | cut -d' ' -f1 > /tmp/new-hash
+          echo "hash: $(cat /tmp/new-hash)"
+      - name: Commit si cambió
+        run: |
+          if [ -f .content-hash ] && cmp -s .content-hash /tmp/new-hash; then echo "Sin cambios"; exit 0; fi
+          cp /tmp/new-hash .content-hash
+          git config user.name "content-sync"
+          git config user.email "content-sync@users.noreply.github.com"
+          git add .content-hash
+          git commit -m "Contenido de Supabase actualizado: redespliegue automático"
+          git push
