@@ -64,7 +64,7 @@ export function serviceDetails(pick) {
       ],
       limits: [
         pick('Trabajamos después de la creatividad y la aprobación de tu marca o agencia, nunca en su lugar.', 'We work after your brand or agency creative and approval, never in their place.'),
-        pick('No usamos cámaras ni analizamos a las personas que miran la pantalla.', 'We do not use cameras or analyse the people looking at the screen.')
+        pick('No analizamos a las personas que miran la pantalla salvo que el cliente lo solicite y la normativa lo permita.', 'We do not analyse the people looking at the screen unless the client requests it and the regulations allow it.')
       ],
       questions: [
         pick('¿Cuánto del contenido de tus pantallas fue pensado para una pantalla?', 'How much of the content on your screens was designed for a screen?'),
@@ -244,7 +244,7 @@ export function euFramework(pick) {
       items: [
         pick('Reglamento (UE) 2024/1689 de Inteligencia Artificial: usos de riesgo mínimo, transparencia y supervisión humana.', 'Regulation (EU) 2024/1689 on Artificial Intelligence: minimal-risk uses, transparency and human oversight.'),
         pick('Alfabetización en IA del equipo y registro de qué sugirió la IA y si se aceptó.', 'AI literacy for the team and a record of what AI suggested and whether it was accepted.'),
-        pick('Sin cámaras ni análisis de personas en nuestros servicios de mantenimiento.', 'No cameras or analysis of people in our maintenance services.')
+        pick('No analizamos personas salvo que se solicite y la normativa lo permita.', 'We do not analyse people unless requested and permitted by the regulations.')
       ]
     },
     {
@@ -269,6 +269,6 @@ export function euFramework(pick) {
 }
 
 export const FRAMEWORK_NOTE = (pick) => pick(
-  'Son las directrices que tomamos como guía. No las presentamos como certificaciones: cuando tengamos un sello propio, lo indicaremos con su alcance.',
-  'These are the guidelines we take as our guide. We do not present them as certifications: when we hold a seal of our own, we will state it with its scope.'
+  'Son las directrices que seguimos y que exigimos a Lumen y al resto de aplicaciones que utilizamos. No las presentamos como certificaciones: cuando tengamos un sello propio, lo indicaremos con su alcance.',
+  'These are the guidelines we follow and require of Lumen and of the other applications we use. We do not present them as certifications: when we hold a seal of our own, we will state it with its scope.'
 )
