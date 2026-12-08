@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { getSectors } from '../src/data/sectors.js'
 import { solutionSections } from '../src/data/solutions.js'
-import { serviceLevels, serviceLines } from '../src/data/servicios.js'
+import { serviceLevels } from '../src/data/servicios.js'
+import { serviceDetails, euFramework, FRAMEWORK_NOTE } from '../src/data/serviceDetail.js'
 import { legalPage } from '../src/data/legal.js'
 import { markdownToHtml, extractFaq } from '../src/lib/markdown.js'
 import { buildUrl, seoTitle } from '../src/lib/urls.js'
@@ -46,7 +47,8 @@ function buildPages(lang) {
   const sectors = getSectors(pick)
   const solutions = solutionSections(pick)
   const levels = serviceLevels(pick)
-  const lines = serviceLines(pick)
+  const details = serviceDetails(pick)
+  const fw = euFramework(pick)
   const pages = []
   const add = (path, title, description, h1, blocks = [], extraLd = [], opts = {}) => pages.push({ path, title, description, h1, blocks, extraLd, ...opts })
 
@@ -84,7 +86,24 @@ function buildPages(lang) {
       'Seven technical services and three service levels on Lumen for digital signage, AV Pro and retail tech: a single point of contact, explicit time commitment and traceability of every intervention.'),
     L('Digital signage, AV Pro y retail tech, con alguien que responde', 'Digital signage, AV Pro and retail tech, with someone who answers'),
     [['h2', L('Cómo escala una incidencia', 'How an incident escalates')], ['ul', levels.map((l) => `${l.title}. ${l.body}`)],
-      ...lines.flatMap((l) => [['h2', l.title], ['ul', l.points], ['p', l.benefit]])])
+      ['h2', L('Una pantalla en bucle no es un servicio', 'A looping screen is not a service')],
+      ['p', L('Hay entornos que parecían triviales, o en los que solo se podía funcionar con contenido en bucle. Conseguir resultados en ellos exige calidad en cada detalle. Lumen hace que todo funcione de forma más eficaz, ágil y enfocada a resultados, no por usar IA en sí, sino porque cada actividad se mira con criterio: qué merece la pena automatizar y qué merece la pena personalizar.', 'Some environments seemed trivial, or ones where the only option was looping content. Getting results in them demands quality in every detail. Lumen makes everything work more effectively, more agilely and focused on results, not because it uses AI as such, but because every activity is looked at with judgement: what is worth automating and what is worth personalising.')],
+      ['h2', L('Siete líneas de servicio', 'Seven service lines')],
+      ['html', `<ul>${details.map((d) => `<li><a href="${urlPath('/servicios/' + d.slug, lang)}">${esc(d.title)}</a>: ${esc(d.tagline)}</li>`).join('')}</ul>`],
+      ['h2', L('Marco de referencia UE', 'EU reference framework')],
+      ...fw.flatMap((f) => [['h3', f.title], ['p', f.lead], ['ul', f.items]]),
+      ['p', FRAMEWORK_NOTE(pick)]])
+
+  details.forEach((d) => add(`/servicios/${d.slug}`, d.title, `${d.tagline} ${d.intro}`.slice(0, 300), d.title, [
+    ['p', d.tagline], ['p', d.intro],
+    ['h2', L('Qué incluye', 'What it includes')], ['ul', d.includes],
+    ['h2', L('Lo automatiza Lumen', 'Lumen automates')], ['ul', d.automate],
+    ['h2', L('Lo decide una persona', 'A person decides')], ['ul', d.human],
+    ['h2', L('Hasta dónde llegamos', 'Where we stop')], ['ul', d.limits],
+    ['h2', L('Preguntas clave', 'Key questions')], ['ul', d.questions],
+    ...fw.filter((f) => d.refs.includes(f.key)).flatMap((f) => [['h3', `${L('Marco UE', 'EU framework')}: ${f.title}`], ['ul', f.items]]),
+    ['html', `<p><a href="${urlPath('/servicios', lang)}">${L('Servicios técnicos', 'Technical services')}</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]
+  ], [{ '@context': 'https://schema.org', '@type': 'Service', name: d.title, description: d.intro, provider: { '@type': 'Organization', name: 'NUVsense', url: SITE } }]))
 
   add('/lumen', L('Lumen: la plataforma de NUVsense para retail', 'Lumen: the NUVsense platform for retail'),
     L('Lumen es la plataforma y el cerebro matriz de NUVsense: CRM, pedidos, facturación, inventario, ticketing de incidencias N1-N3, partes de trabajo, informes de SLA e IA para digital signage y retail tech.',
@@ -184,7 +203,7 @@ function buildPages(lang) {
       ...(extractFaq(T(a, 'body') || '').length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: extractFaq(T(a, 'body') || '').map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])],
     { image: absImg(a.cover_image_url), type: 'article' }))
 
-  return { pages, sectors, solutions }
+  return { pages, sectors, solutions, details }
 }
 
 function renderBlocks(blocks) {
@@ -243,6 +262,7 @@ for (const lang of ['es', 'en']) {
 const es = buildPages('es'); const en = buildPages('en')
 const linksOf = (b, lang) => ({
   sol: b.solutions.map((s) => `- [${s.title}](${SITE}${urlPath('/soluciones', lang)}#${s.id}): ${s.points[0]}`).join('\n'),
+  serv: b.details.map((d) => `- [${d.title}](${SITE}${urlPath('/servicios/' + d.slug, lang)}): ${d.tagline}`).join('\n'),
   sec: b.sectors.map((s) => `- [${s.title}](${SITE}${urlPath('/sectores/' + s.slug, lang)}): ${s.tagline}`).join('\n')
 })
 const E = linksOf(es, 'es'); const N = linksOf(en, 'en')
@@ -253,7 +273,8 @@ const llms = `# NUVsense
 
 ## Soluciones
 ${E.sol}
-- [Servicios técnicos y niveles de servicio](${SITE}/servicios): siete servicios técnicos, tres niveles (N1 remoto, N2 análisis, N3 fabricante) y SLA de 4 h, 8 h, NBD y 2NBD
+- [Servicios técnicos y niveles de servicio](${SITE}/servicios): siete líneas de servicio con página propia, tres niveles (N1 remoto, N2 análisis, N3 fabricante) y SLA de 4 h, 8 h, NBD y 2NBD
+${E.serv}
 - [Lumen](${SITE}/lumen): plataforma de CRM, pedidos, facturación, inventario, ticketing y mantenimiento
 - [Acceso a Lumen](https://lumen.nuvsense.com): aplicación de Lumen para clientes y equipo
 
@@ -273,7 +294,8 @@ ${news.map((n) => `- [${n.title_es}](${SITE}/noticias/${n.slug}): ${n.excerpt_es
 ## English
 ### Solutions
 ${N.sol}
-- [Technical services and service levels](${SITE}/en/services): seven technical services, three levels (N1 remote, N2 analysis, N3 manufacturer) and SLAs of 4 h, 8 h, NBD and 2NBD
+- [Technical services and service levels](${SITE}/en/services): seven service lines with their own page, three levels (N1 remote, N2 analysis, N3 manufacturer) and SLAs of 4 h, 8 h, NBD and 2NBD
+${N.serv}
 - [Lumen](${SITE}/en/lumen): CRM, orders, invoicing, inventory, ticketing and maintenance platform
 - [Lumen access](https://lumen.nuvsense.com): the Lumen application for clients and team
 

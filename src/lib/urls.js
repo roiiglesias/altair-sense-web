@@ -36,7 +36,19 @@ export const KB_EN_SLUGS = {
   'que-incluir-sla-mantenimiento-digital-signage': 'what-to-include-digital-signage-maintenance-contract-sla'
 }
 
+// Slugs de las páginas de servicio (/servicios/<slug>) ES -> EN
+export const SERVICE_EN_SLUGS = {
+  'cms-y-campanas': 'cms-and-campaigns',
+  'contenidos-y-adaptacion': 'content-and-adaptation',
+  'monitorizacion-y-soporte-remoto': 'monitoring-and-remote-support',
+  'inventario-y-activos': 'inventory-and-assets',
+  'hardware-reutilizar-antes-que-sustituir': 'hardware-reuse-before-replace',
+  'conectividad-y-datos': 'connectivity-and-data',
+  'instalacion-y-mantenimiento': 'installation-and-maintenance'
+}
+
 const ES_FROM_EN = Object.fromEntries(Object.entries(EN_SLUGS).map(([es, en]) => [en, es]))
+const SERVICE_ES_FROM_EN = Object.fromEntries(Object.entries(SERVICE_EN_SLUGS).map(([es, en]) => [en, es]))
 const KB_ES_FROM_EN = Object.fromEntries(Object.entries(KB_EN_SLUGS).map(([es, en]) => [en, es]))
 
 // Las URLs antiguas /hide/... redirigen a la raíz.
@@ -57,6 +69,7 @@ export function parseUrl(pathname) {
   if (p.startsWith('/en/')) {
     const parts = mapFirstSegment(p.slice(3), ES_FROM_EN).split('/')
     if (parts[1] === 'knowledge-base' && parts[2] && KB_ES_FROM_EN[parts[2]]) parts[2] = KB_ES_FROM_EN[parts[2]]
+    if (parts[1] === 'servicios' && parts[2] && SERVICE_ES_FROM_EN[parts[2]]) parts[2] = SERVICE_ES_FROM_EN[parts[2]]
     return { lang: 'en', logical: parts.join('/') }
   }
   return { lang: 'es', logical: p }
@@ -68,6 +81,7 @@ export function buildUrl(logical, lang) {
   if (logical === '/') return '/en'
   const parts = mapFirstSegment(logical, EN_SLUGS).split('/')
   if (parts[1] === 'knowledge-base' && parts[2] && KB_EN_SLUGS[parts[2]]) parts[2] = KB_EN_SLUGS[parts[2]]
+  if (parts[1] === 'services' && parts[2] && SERVICE_EN_SLUGS[parts[2]]) parts[2] = SERVICE_EN_SLUGS[parts[2]]
   return '/en' + parts.join('/')
 }
 

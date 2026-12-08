@@ -16,6 +16,7 @@ import NoticiaDetalle from './pages/NoticiaDetalle.jsx'
 import KnowledgeBase from './pages/KnowledgeBase.jsx'
 import KBArticulo from './pages/KBArticulo.jsx'
 import Servicios from './pages/Servicios.jsx'
+import ServicioDetalle from './pages/ServicioDetalle.jsx'
 import Lumen from './pages/Lumen.jsx'
 import Partners from './pages/Partners.jsx'
 import Legal from './pages/Legal.jsx'
@@ -43,6 +44,9 @@ function resolve(path) {
 
   const kbMatch = clean.match(/^\/knowledge-base\/([^/]+)$/)
   if (kbMatch) return { Page: KBArticulo, props: { slug: kbMatch[1] } }
+
+  const serviceMatch = clean.match(/^\/servicios\/([^/]+)$/)
+  if (serviceMatch) return { Page: ServicioDetalle, props: { slug: serviceMatch[1] } }
 
   const sectorMatch = clean.match(/^\/sectores\/([^/]+)$/)
   if (sectorMatch) return { Page: SectorDetalle, props: { slug: sectorMatch[1] } }

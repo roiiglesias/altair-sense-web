@@ -1,7 +1,7 @@
 // Sitemap dinámico bilingüe: cada página en español (raíz) y en inglés (/en/...),
 // con alternates hreflang. Incluye noticias y artículos de Knowledge Base publicados.
 
-import { buildUrl } from '../src/lib/urls.js'
+import { buildUrl, SERVICE_EN_SLUGS } from '../src/lib/urls.js'
 
 const BASE = 'https://www.nuvsense.com'
 const enPath = (p) => buildUrl(p, 'en')
@@ -39,6 +39,7 @@ export default async function handler(req, res) {
   const urls = [
     ...STATIC,
     ...SECTOR_SLUGS.map((s) => [`/sectores/${s}`, '0.8']),
+    ...Object.keys(SERVICE_EN_SLUGS).map((s) => [`/servicios/${s}`, '0.8']),
     ...news.map(([s, d]) => [`/noticias/${s}`, '0.6', d]),
     ...kb.map(([s, d]) => [`/knowledge-base/${s}`, '0.6', d])
   ]

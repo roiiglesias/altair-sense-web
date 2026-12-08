@@ -2,14 +2,16 @@ import { useLang } from '../i18n/LanguageContext.jsx'
 import { Link } from '../lib/router.jsx'
 import { Eyebrow, Divider } from '../components/Bits.jsx'
 import Seo from '../components/Seo.jsx'
-import { serviceLevels, serviceLines, levelMatrix, slaList } from '../data/servicios.js'
+import { serviceLevels, levelMatrix, slaList } from '../data/servicios.js'
+import { serviceDetails, euFramework, FRAMEWORK_NOTE } from '../data/serviceDetail.js'
 import { openQuickContact } from '../lib/links.js'
-import { Check, Minus, FileText, Globe, Leaf } from 'lucide-react'
+import { Check, Minus, FileText, Globe, Leaf, ArrowRight, ShieldCheck } from 'lucide-react'
 
 export default function Servicios() {
   const { pick } = useLang()
   const levels = serviceLevels(pick)
-  const lines = serviceLines(pick)
+  const details = serviceDetails(pick)
+  const framework = euFramework(pick)
   const m = levelMatrix(pick)
   const sla = slaList(pick)
 
@@ -18,8 +20,8 @@ export default function Servicios() {
       <Seo
         title={pick('Servicios técnicos y niveles de servicio', 'Technical services and service levels')}
         description={pick(
-          'Siete servicios técnicos y tres niveles de servicio sobre Lumen para digital signage, AV Pro y retail tech: un interlocutor único, compromiso de tiempo explícito y trazabilidad de cada intervención.',
-          'Seven technical services and three service levels on Lumen for digital signage, AV Pro and retail tech: a single point of contact, explicit time commitment and traceability of every intervention.'
+          'Siete líneas de servicio y tres niveles de servicio sobre Lumen para digital signage, AV Pro y retail tech: un interlocutor único, compromiso de tiempo explícito y trazabilidad de cada intervención.',
+          'Seven service lines and three service levels on Lumen for digital signage, AV Pro and retail tech: a single point of contact, explicit time commitment and traceability of every intervention.'
         )}
         path="/servicios"
       />
@@ -33,13 +35,14 @@ export default function Servicios() {
           </h1>
           <p className="mt-6 text-lg text-as-cream/65 max-w-2xl leading-relaxed">
             {pick(
-              'Siete servicios técnicos y tres niveles de servicio, sobre Lumen. Un interlocutor único, un compromiso de tiempo explícito y trazabilidad de cada intervención.',
-              'Seven technical services and three service levels, on Lumen. A single point of contact, an explicit time commitment and traceability of every intervention.'
+              'Siete líneas de servicio y tres niveles de servicio, sobre Lumen. Un interlocutor único, un compromiso de tiempo explícito y trazabilidad de cada intervención.',
+              'Seven service lines and three service levels, on Lumen. A single point of contact, an explicit time commitment and traceability of every intervention.'
             )}
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm">
             <a href="#niveles-escalado" className="border border-white/20 rounded-full px-4 py-2 hover:border-as-lime hover:text-as-lime transition">{pick('Cómo escala una incidencia', 'How an incident escalates')}</a>
-            <a href="#servicios" className="border border-white/20 rounded-full px-4 py-2 hover:border-as-lime hover:text-as-lime transition">{pick('Los 7 servicios', 'The 7 services')}</a>
+            <a href="#servicios" className="border border-white/20 rounded-full px-4 py-2 hover:border-as-lime hover:text-as-lime transition">{pick('Las 7 líneas', 'The 7 lines')}</a>
+            <a href="#marco-ue" className="border border-white/20 rounded-full px-4 py-2 hover:border-as-lime hover:text-as-lime transition">{pick('Marco UE', 'EU framework')}</a>
             <a href="#niveles-servicio" className="border border-white/20 rounded-full px-4 py-2 hover:border-as-lime hover:text-as-lime transition">{pick('Niveles de servicio', 'Service levels')}</a>
           </div>
         </div>
@@ -82,42 +85,63 @@ export default function Servicios() {
         </div>
       </section>
 
+      {/* Criterio */}
+      <section className="bg-as-black text-as-cream pb-4 pt-0">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <div className="border border-as-lime/30 bg-as-lime/[0.06] rounded-2xl p-8 md:p-10 grid md:grid-cols-[1fr_1.3fr] gap-8 items-start">
+            <div>
+              <Eyebrow>{pick('Nuestro criterio', 'Our criterion')}</Eyebrow>
+              <h2 className="font-display font-extrabold text-2xl md:text-3xl mt-3 leading-tight">
+                {pick('Una pantalla en bucle no es un servicio.', 'A looping screen is not a service.')}
+              </h2>
+            </div>
+            <div className="space-y-4 text-as-cream/75 leading-relaxed">
+              <p>{pick(
+                'Hay entornos que parecían triviales, o en los que solo se podía funcionar con contenido en bucle. Conseguir resultados en ellos exige calidad en cada detalle: qué se ve, cuándo, en qué equipo y con qué respuesta si algo falla.',
+                'Some environments seemed trivial, or ones where the only option was looping content. Getting results in them demands quality in every detail: what is shown, when, on which device and with what response if something fails.'
+              )}</p>
+              <p>{pick(
+                'Lumen hace que todo funcione de forma más eficaz, ágil y enfocada a resultados, no por usar IA en sí, sino porque cada actividad se mira con criterio: qué merece la pena automatizar y qué merece la pena personalizar.',
+                'Lumen makes everything work more effectively, more agilely and focused on results, not because it uses AI as such, but because every activity is looked at with judgement: what is worth automating and what is worth personalising.'
+              )}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 7 servicios */}
       <section id="servicios" className="bg-as-black text-as-cream py-20 md:py-28 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <Eyebrow>{pick('Líneas de servicio', 'Service lines')}</Eyebrow>
           <Divider className="my-5" />
           <h2 className="font-display font-extrabold text-3xl md:text-5xl max-w-3xl">
-            {pick('Siete servicios, una sola trazabilidad', 'Seven services, one single traceability')}
+            {pick('Siete líneas de servicio, una sola trazabilidad', 'Seven service lines, one single traceability')}
           </h2>
-          <div className="grid lg:grid-cols-2 gap-6 mt-12">
-            {lines.map((s, i) => (
-              <article key={i} className="border border-white/10 rounded-2xl p-7 md:p-8 bg-white/[0.03] flex flex-col">
-                <div className="flex items-center gap-4 mb-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            {details.map((s, i) => (
+              <Link key={s.slug} to={`/servicios/${s.slug}`} className="group border border-white/10 rounded-2xl p-7 bg-white/[0.03] hover:border-as-lime/50 transition flex flex-col">
+                <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-as-lime flex items-center justify-center shrink-0">
                     <s.icon size={22} className="text-as-black" strokeWidth={1.9} />
                   </div>
-                  <div>
-                    <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-as-lime">
-                      {pick('Servicio', 'Service')} {i + 1} {pick('de', 'of')} 7 · {s.group}
-                    </p>
-                    <h3 className="font-display font-extrabold text-xl md:text-2xl leading-tight">{s.title}</h3>
-                  </div>
+                  <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-as-lime">{i + 1} / 7 · {s.group}</p>
                 </div>
-                <p className="text-xs font-bold tracking-[0.2em] uppercase text-as-cream/45 mb-3">{pick('Qué incluye', 'What it includes')}</p>
-                <ul className="space-y-2.5 text-sm text-as-cream/75 leading-relaxed">
-                  {s.points.map((p, j) => (
+                <h3 className="font-display font-extrabold text-xl leading-tight">{s.title}</h3>
+                <p className="mt-3 text-sm text-as-cream/70 leading-relaxed">{s.tagline}</p>
+                <ul className="mt-4 space-y-2 text-sm text-as-cream/70 leading-relaxed">
+                  {s.includes.slice(0, 3).map((p, j) => (
                     <li key={j} className="flex gap-2.5"><Check size={15} className="text-as-lime shrink-0 mt-1" />{p}</li>
                   ))}
                 </ul>
-                <div className="mt-6 pt-5 border-t border-white/10 mt-auto">
-                  <p className="text-xs font-bold tracking-[0.2em] uppercase text-as-lime mb-2">{pick('Beneficio para el cliente', 'Client benefit')}</p>
-                  <p className="text-sm text-as-cream/80 leading-relaxed">{s.benefit}</p>
-                </div>
-              </article>
+                <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-bold text-as-lime group-hover:gap-2.5 transition-all">
+                  {pick('Ver el servicio', 'See the service')} <ArrowRight size={15} />
+                </span>
+              </Link>
             ))}
+          </div>
 
-            <article className="border border-as-lime/30 rounded-2xl p-7 md:p-8 bg-as-lime/[0.06]">
+          <div className="mt-6 max-w-3xl">
+                        <article className="border border-as-lime/30 rounded-2xl p-7 md:p-8 bg-as-lime/[0.06]">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-as-lime mb-3">{pick('Capas de transparencia', 'Transparency layers')}</p>
               <h3 className="font-display font-extrabold text-xl md:text-2xl leading-tight mb-5">
                 {pick('Lo que el cliente ve sin tener que preguntar', 'What the client sees without having to ask')}
@@ -135,6 +159,28 @@ export default function Servicios() {
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      {/* Marco UE */}
+      <section id="marco-ue" className="bg-white py-20 md:py-24 scroll-mt-20 border-y border-as-stone">
+        <div className="max-w-6xl mx-auto px-5 md:px-8">
+          <Eyebrow tone="moss">{pick('Marco de referencia UE', 'EU reference framework')}</Eyebrow>
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl text-as-black mt-3 max-w-3xl">
+            {pick('IA, seguridad y sostenibilidad, con las directrices de la UE como guía', 'AI, security and sustainability, with EU guidelines as our guide')}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-5 mt-10">
+            {framework.map((f) => (
+              <div key={f.key} className="border border-as-stone rounded-2xl p-6 bg-as-cream/50">
+                <div className="flex items-center gap-2 font-display font-extrabold text-as-black mb-2"><ShieldCheck size={18} className="text-as-moss" /> {f.title}</div>
+                <p className="text-sm font-semibold text-as-moss mb-3">{f.lead}</p>
+                <ul className="space-y-2 text-sm text-as-black/70 leading-relaxed">
+                  {f.items.map((it, k) => <li key={k}>{it}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-as-black/55 max-w-3xl">{FRAMEWORK_NOTE(pick)}</p>
         </div>
       </section>
 

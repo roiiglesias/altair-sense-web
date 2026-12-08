@@ -42,12 +42,12 @@ export default function Header() {
         scrolled ? 'bg-as-black/95 backdrop-blur border-b border-white/5' : 'bg-as-black'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-[72px]">
+      <div className="max-w-[90rem] mx-auto px-5 md:px-8 flex items-center justify-between gap-8 h-[72px]">
         <Link to="/" className="shrink-0">
           <Logo variant="onDark" size="sm" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <nav className="hidden xl:flex items-center gap-8 2xl:gap-10 ml-4 2xl:ml-8">
           <NavDropdown label={t.nav.solutions} active={solutionsActive} viewAllTo="/soluciones" viewAllLabel={pick('Ver todas las soluciones', 'View all solutions')}>
             {solutions.map((s) => (
               <DropdownItem key={s.id} to={`/soluciones#${s.id}`} icon={s.icon} title={s.navLabel} />
@@ -65,7 +65,7 @@ export default function Header() {
             <Link
               key={l.to}
               to={l.to}
-              className={`text-sm font-medium transition-colors ${
+              className={`text-sm font-medium whitespace-nowrap transition-colors ${
                 path === l.to ? 'text-as-lime' : 'text-as-cream/80 hover:text-as-cream'
               }`}
             >
@@ -74,7 +74,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden xl:flex items-center gap-5 shrink-0">
           <button
             onClick={toggleLang}
             className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-as-cream/70 hover:text-as-lime transition-colors"
@@ -87,7 +87,7 @@ export default function Header() {
             href={LUMEN_URL}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 border border-as-lime/60 text-as-lime text-sm font-bold px-4 py-2 rounded-full hover:bg-as-lime hover:text-as-black transition"
+            className="hidden 2xl:flex items-center gap-1.5 border border-as-lime/60 text-as-lime text-sm font-bold px-4 py-2 rounded-full hover:bg-as-lime hover:text-as-black transition"
           >
             {pick('Acceso Lumen', 'Lumen access')} <ExternalLink size={13} />
           </a>
@@ -99,7 +99,7 @@ export default function Header() {
           </button>
         </div>
 
-        <div className="lg:hidden flex items-center gap-3">
+        <div className="xl:hidden flex items-center gap-3">
           <a
             href={LUMEN_URL}
             target="_blank"
@@ -119,7 +119,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-as-black border-t border-white/10 px-5 pb-6 pt-2 max-h-[calc(100vh-72px)] overflow-y-auto">
+        <div className="xl:hidden bg-as-black border-t border-white/10 px-5 pb-6 pt-2 max-h-[calc(100vh-72px)] overflow-y-auto">
           <nav className="flex flex-col">
             <MobileAccordion
               label={t.nav.solutions}
@@ -162,6 +162,9 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+          <a href={LUMEN_URL} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 py-3 text-base font-bold text-as-lime border-b border-white/5">
+            {pick('Acceso Lumen', 'Lumen access')} <ExternalLink size={14} />
+          </a>
           <div className="flex items-center justify-between mt-4">
             <button
               onClick={toggleLang}
@@ -193,7 +196,7 @@ function NavDropdown({ label, active, children, viewAllTo, viewAllLabel }) {
   return (
     <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
       <button
-        className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+        className={`flex items-center gap-1 text-sm font-medium whitespace-nowrap transition-colors ${
           active ? 'text-as-lime' : 'text-as-cream/80 hover:text-as-cream'
         }`}
       >
