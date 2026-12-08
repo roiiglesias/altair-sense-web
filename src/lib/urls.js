@@ -32,6 +32,7 @@ export const KB_EN_SLUGS = {
   'carteleria-digital-opticas-que-puede-ensenar-pantalla': 'digital-signage-opticians-what-can-a-screen-show',
   'precio-estanteria-pantalla-caja-rebajas-precio-de-referencia': 'one-price-shelf-screen-till-sales-reference-price',
   'retail-media-tienda-medicion-iab-europe-footfall-pantalla-encendida': 'in-store-retail-media-measurement-iab-europe-footfall-screen-on',
+  'retail-media-parafarmacia-perfumeria-seis-preguntas-medicion': 'in-store-retail-media-parapharmacy-perfumery-six-questions-measurement',
   'que-incluir-sla-mantenimiento-digital-signage': 'what-to-include-digital-signage-maintenance-contract-sla'
 }
 

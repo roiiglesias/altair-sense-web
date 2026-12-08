@@ -185,6 +185,34 @@ export default function Soluciones() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-24">
+        <div className="max-w-4xl mx-auto px-5 md:px-8">
+          <Eyebrow tone="moss">Retail media</Eyebrow>
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl text-as-black mt-3">
+            {pick('Retail media en tienda, con la pantalla encendida', 'In-store retail media, with the screen on')}
+          </h2>
+          <p className="mt-5 text-as-black/65 leading-relaxed">
+            {pick(
+              'Para vender espacio a marcas hace falta medir bien, y eso empieza por saber que la pantalla estaba encendida y qué se emitió. Navori comparte con Lumen, mediante API, cualquier incidencia reportable y parametrizada, lo que nos permite conocer patrones por modelo de equipamiento y entorno; por eso apostamos por Navori para proyectos de retail media, con mantenimiento y SLA como parte del servicio. Es una tesis, no un dato medido.',
+              'To sell space to brands you need to measure well, and that starts with knowing the screen was on and what played. Navori shares with Lumen, through an API, any reportable and configured incident, which lets us see behaviour patterns by equipment model and environment; that is why we back Navori for retail media projects, with maintenance and SLA as part of the service. It is a thesis, not a measured fact.'
+            )}
+          </p>
+          <ul className="mt-6 space-y-2">
+            {[
+              ['/knowledge-base/retail-media-en-tienda-fisica-que-demostrar', pick('Retail media en tienda: qué demostrar', 'In-store retail media: what to prove')],
+              ['/knowledge-base/retail-media-tienda-medicion-iab-europe-footfall-pantalla-encendida', pick('Medición de IAB Europe y pantalla encendida', 'IAB Europe measurement and screen-on')],
+              ['/knowledge-base/retail-media-parafarmacia-perfumeria-seis-preguntas-medicion', pick('Seis preguntas en parafarmacia y perfumería', 'Six questions in parapharmacy and perfumery')]
+            ].map(([to, label]) => (
+              <li key={to}>
+                <Link to={to} className="inline-flex items-center gap-2 text-sm font-bold text-as-moss hover:text-as-black transition">
+                  {label} <ArrowRight size={15} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="bg-as-cream py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
           <Eyebrow tone="moss">FAQ</Eyebrow>

@@ -11,6 +11,7 @@ const CLIENT_PROJECTS = [
 const ALLIANCES = (pick) => [
   [pick('Experiencia de marca', 'Brand experience'), 'G365 · Virtual Atelier', pick('AI fashion retail y diseño de experiencia', 'AI fashion retail and experience design')],
   [pick('Consultoría de negocio', 'Business consulting'), 'Singular Solving', pick('CPS + AI aplicados al plan comercial', 'CPS + AI applied to the commercial plan')],
+  [pick('Alianzas tecnológicas', 'Technology alliances'), 'TCL · Sony · Nunsys', pick('Digital signage y retail tech para proyectos de retail', 'Digital signage and retail tech for retail projects')],
   [pick('Voz del sector', 'Voice of the sector'), 'AER', pick('Asociación Española de Retail', 'Spanish Retail Association')],
   [pick('Innovación en retail', 'Retail innovation'), 'Retail Innovation Council', pick('Reino Unido', 'United Kingdom')],
   [pick('Formación aplicada', 'Applied training'), pick('Universidad San Jorge · Universidad de Navarra', 'Universidad San Jorge · University of Navarra'), pick('Formación y talento en retail e IA', 'Training and talent in retail and AI')],
