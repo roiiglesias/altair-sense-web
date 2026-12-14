@@ -14,10 +14,10 @@ export const COMPANY = {
   registro: ''
 }
 
-export const LEGAL_UPDATED = { es: '7 de octubre de 2026', en: '7 October 2026' }
+export const LEGAL_UPDATED = { es: '14 de diciembre de 2026', en: '14 December 2026' }
 
 // Versión del texto de consentimiento: se guarda con cada mensaje (prueba del consentimiento)
-export const CONSENT_VERSION = 'priv-v1-2026-10'
+export const CONSENT_VERSION = 'priv-v2-2026-12'
 
 export const LEGAL_SLUGS = ['/aviso-legal', '/privacidad', '/cookies']
 
@@ -132,7 +132,8 @@ export function legalPage(kind, pick) {
             L('Contenido de tu mensaje y los datos de cualificación que decidas indicar (número de ubicaciones y plazo del proyecto).', 'The content of your message and any qualification details you choose to provide (number of locations and project timeline).'),
             L('Datos de origen de la visita que se envían junto al formulario: idioma, página desde la que escribes, sitio de referencia y parámetros de campaña (por ejemplo, utm_source) si existen. Estos datos no se guardan en tu dispositivo: solo se adjuntan si envías el formulario.',
               'Visit origin data sent along with the form: language, the page you write from, referring site and campaign parameters (for example, utm_source) if any. This data is not stored on your device: it is only attached if you submit the form.'),
-            L('Datos técnicos de conexión (como la dirección IP) que registran de forma automática los servidores de alojamiento por motivos de seguridad y funcionamiento.', 'Technical connection data (such as the IP address) automatically logged by the hosting servers for security and operational reasons.')
+            L('Si nos escribes por correo electrónico (por ejemplo, a info@altairsense.com): tu dirección de correo, tu nombre si figura en el mensaje, el asunto y el texto del mensaje. No guardamos los archivos adjuntos.', 'If you write to us by email (for example, to info@altairsense.com): your email address, your name if it appears in the message, the subject and the text of the message. We do not store attachments.'),
+            L('Datos técnicos de conexión (como la dirección IP) que registran de forma automática los servidores de alojamiento por motivos de seguridad y funcionamiento. Para limitar los envíos abusivos del formulario guardamos únicamente un código irreversible (hash) derivado de la dirección IP, nunca la dirección en claro.', 'Technical connection data (such as the IP address) automatically logged by the hosting servers for security and operational reasons. To limit abusive form submissions we only store an irreversible code (hash) derived from the IP address, never the address itself.')
           ],
           // Nota de alcance
           note: L('Esta web se dirige a profesionales y empresas. No está dirigida a menores de 18 años; si crees que un menor nos ha facilitado datos, escríbenos y los eliminaremos.',
@@ -145,6 +146,8 @@ export function legalPage(kind, pick) {
             rows: [
               [L('Atender tu consulta o solicitud (diagnóstico, información sobre soluciones o servicios, contacto comercial) y responderte.', 'Handle your enquiry or request (diagnosis, information about solutions or services, sales contact) and reply to you.'),
                 L('Tu consentimiento (art. 6.1.a RGPD), que prestas al marcar la casilla y enviar el formulario, y, cuando la solicitud sea previa a un contrato, la aplicación de medidas precontractuales a petición tuya (art. 6.1.b).', 'Your consent (Art. 6(1)(a) GDPR), given by ticking the box and submitting the form and, where the request precedes a contract, pre-contractual measures taken at your request (Art. 6(1)(b)).')],
+              [L('Responder a los correos que nos envías y registrarlos, junto con tu solicitud del formulario, en nuestro sistema de gestión comercial (CRM) para dar seguimiento a tu consulta.', 'Reply to the emails you send us and record them, together with your form request, in our commercial management system (CRM) to follow up on your enquiry.'),
+                L('Aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) e interés legítimo en atender y dar seguimiento a las consultas profesionales que nos dirigen (art. 6.1.f).', 'Pre-contractual measures taken at your request (Art. 6(1)(b) GDPR) and legitimate interest in handling and following up on professional enquiries addressed to us (Art. 6(1)(f)).')],
               [L('Priorizar y gestionar adecuadamente las solicitudes recibidas usando los datos de origen y de cualificación que nos envías con el formulario.', 'Prioritise and manage the requests received using the origin and qualification data you send with the form.'),
                 L('Interés legítimo en organizar la atención comercial de forma eficiente (art. 6.1.f RGPD), sin impacto desproporcionado para ti.', 'Legitimate interest in organising sales handling efficiently (Art. 6(1)(f) GDPR), without disproportionate impact on you.')],
               [L('Seguridad del sitio web y prevención de abusos (por ejemplo, envíos masivos).', 'Website security and abuse prevention (for example, mass submissions).'),
@@ -162,7 +165,7 @@ export function legalPage(kind, pick) {
         {
           h: L('4. Cuánto tiempo conservamos tus datos', '4. How long we keep your data'),
           ul: [
-            L('Consultas sin relación posterior: hasta 12 meses desde la última comunicación con nosotros, salvo que solicites antes su supresión.', 'Enquiries with no follow-up relationship: up to 12 months from our last communication, unless you request deletion sooner.'),
+            L('Consultas sin relación posterior (mensajes del formulario y correos): hasta 12 meses desde la última comunicación con nosotros, salvo que solicites antes su supresión.', 'Enquiries with no follow-up relationship (form messages and emails): up to 12 months from our last communication, unless you request deletion sooner.'),
             L('Si se inicia una relación comercial o contractual: durante su vigencia y, después, bloqueados durante los plazos de prescripción legales aplicables (por ejemplo, mercantiles y fiscales).', 'If a commercial or contractual relationship starts: for its duration and, afterwards, blocked for the applicable legal limitation periods (for example, commercial and tax).'),
             L('Datos técnicos de conexión: el tiempo que establezca cada proveedor de alojamiento para sus registros de seguridad.', 'Technical connection data: the period set by each hosting provider for its security logs.')
           ],
@@ -176,8 +179,8 @@ export function legalPage(kind, pick) {
           ],
           ul: [
             L('Alojamiento y entrega del sitio web: Vercel Inc.', 'Website hosting and delivery: Vercel Inc.'),
-            L('Base de datos donde se almacenan los mensajes del formulario: Supabase Inc.', 'Database where form messages are stored: Supabase Inc.'),
-            L('Envío del aviso por correo electrónico cuando recibimos un mensaje: Resend (Plus Five Five, Inc.).', 'Sending the email notification when we receive a message: Resend (Plus Five Five, Inc.).'),
+            L('Base de datos de nuestra plataforma de gestión comercial (Lumen), donde se almacenan los mensajes del formulario y los datos de la consulta: Supabase Inc.', 'Database of our commercial management platform (Lumen), where form messages and enquiry data are stored: Supabase Inc.'),
+            L('Envío de avisos internos por correo electrónico y recepción de una copia de los correos dirigidos a info@altairsense.com para registrarlos en el CRM: Resend (Plus Five Five, Inc.).', 'Sending internal email notifications and receiving a copy of the emails addressed to info@altairsense.com so they can be recorded in the CRM: Resend (Plus Five Five, Inc.).'),
             L('Servicios de correo electrónico y herramientas de oficina de la empresa, desde los que gestionamos y respondemos tu consulta.', 'Company email and office tools services, from which we manage and answer your enquiry.')
           ],
           note: L('También podremos comunicar datos a administraciones públicas, jueces y tribunales cuando exista una obligación legal.', 'We may also disclose data to public authorities, judges and courts where there is a legal obligation.')
@@ -213,8 +216,8 @@ export function legalPage(kind, pick) {
         },
         {
           h: L('9. Plataforma Lumen y otros tratamientos', '9. Lumen platform and other processing'),
-          p: [L('El tratamiento de datos que se realiza dentro de la plataforma Lumen (clientes, colaboradores y usuarios autorizados) se rige por el contrato correspondiente y su documentación de protección de datos, y no por esta política, que se refiere al sitio web público.',
-            'Processing carried out within the Lumen platform (clients, collaborators and authorised users) is governed by the corresponding contract and its data protection documentation, and not by this policy, which refers to the public website.')]
+          p: [L('El tratamiento de datos que se realiza dentro de la plataforma Lumen (clientes, colaboradores y usuarios autorizados) se rige por el contrato correspondiente y su documentación de protección de datos, y no por esta política, que se refiere al sitio web público. La excepción son los datos de contacto de las personas que nos escriben a través de los formularios de la web o por correo electrónico: se registran en Lumen como herramienta propia de gestión comercial y se rigen por esta política.',
+            'Processing carried out within the Lumen platform (clients, collaborators and authorised users) is governed by the corresponding contract and its data protection documentation, and not by this policy, which refers to the public website. The only exception is the contact data of people who write to us through the website forms or by email: it is recorded in Lumen as our own commercial management tool and is governed by this policy.')]
         },
         {
           h: L('10. Cambios en esta política', '10. Changes to this policy'),

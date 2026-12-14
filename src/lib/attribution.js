@@ -24,3 +24,8 @@ export function attributionString() {
   const parts = Object.entries(data || {}).map(([k, v]) => `${k}=${v}`)
   return parts.length ? ' | ' + parts.join(' ') : ''
 }
+
+// Mismos datos que attributionString, como objeto (para enviarlos a Lumen junto al formulario).
+export function attributionObject() {
+  return { ...(data || {}) }
+}

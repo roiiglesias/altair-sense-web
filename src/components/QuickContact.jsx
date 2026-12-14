@@ -5,7 +5,7 @@ import { useRouter } from '../lib/router.jsx'
 import { submitLead } from '../lib/submitLead.js'
 import Consent from './Consent.jsx'
 
-const empty = { name: '', email: '', message: '' }
+const empty = { name: '', email: '', message: '', website: '' }
 
 // Botón flotante "Hablemos" visible en todas las páginas + formulario rápido
 // (nombre, email, mensaje). Cualquier botón de la web puede abrirlo con
@@ -84,6 +84,9 @@ export default function QuickContact() {
                 <p className="text-sm text-as-cream/60 pb-1">
                   {pick('Déjanos tus datos y te respondemos.', 'Leave your details and we will get back to you.')}
                 </p>
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} /></label>
+                </div>
                 <input ref={firstField} name="name" required value={form.name} onChange={onChange}
                   placeholder={pick('Nombre*', 'Name*')} className={inputCls} />
                 <input name="email" type="email" required value={form.email} onChange={onChange}

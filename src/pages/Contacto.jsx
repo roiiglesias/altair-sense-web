@@ -6,7 +6,7 @@ import Seo from '../components/Seo.jsx'
 import Consent from '../components/Consent.jsx'
 import { Mail, MapPin, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 
-const initialForm = { name: '', email: '', company: '', phone: '', sector: '', size: '', timing: '', message: '' }
+const initialForm = { name: '', email: '', company: '', phone: '', sector: '', size: '', timing: '', message: '', website: '' }
 
 export default function Contacto() {
   const { pick, t, lang } = useLang()
@@ -23,7 +23,7 @@ export default function Contacto() {
 
     // Datos de cualificación: se añaden al inicio del mensaje (sin tocar el esquema de Supabase)
     const tags = [form.size && `Ubicaciones: ${form.size}`, form.timing && `Plazo: ${form.timing}`].filter(Boolean)
-    const payload = { ...form, message: (tags.length ? `[${tags.join(' | ')}]\n` : '') + form.message }
+    const payload = { ...form, rawMessage: form.message, message: (tags.length ? `[${tags.join(' | ')}]\n` : '') + form.message }
     const { ok } = await submitLead(payload, { lang, source: 'web-contacto', consent })
     if (!ok) { setStatus('error'); return }
     setStatus('sent')
@@ -96,6 +96,10 @@ export default function Contacto() {
               </div>
             ) : (
               <div className="grid sm:grid-cols-2 gap-5">
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} /></label>
+                </div>
+
                 <Field label={pick('Nombre*', 'Name*')} name="name" value={form.name} onChange={onChange} required />
                 <Field label="Email*" name="email" type="email" value={form.email} onChange={onChange} required />
                 <Field label={pick('Empresa', 'Company')} name="company" value={form.company} onChange={onChange} />
