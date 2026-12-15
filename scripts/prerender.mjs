@@ -79,11 +79,11 @@ function buildPages(lang) {
     [['ul', sectors.map((s) => `${s.title}: ${s.tagline}`)]])
 
   sectors.forEach((s) => add(`/sectores/${s.slug}`, L(`${s.title}: digital signage y retail tech`, `${s.title}: digital signage and retail tech`), s.hero, s.title,
-    [['p', s.tagline], ['h2', L('Casos de uso', 'Use cases')], ['ul', s.useCases], ['h2', L('Beneficios', 'Benefits')], ['ul', s.benefits.map((b) => `${b.title}: ${b.body}`)]]))
+    [['p', s.tagline], ...(s.heroImage ? [['html', `<img src="${s.heroImage}" alt="${esc(s.heroAlt || s.title)}">`]] : []), ...((s.gallery || []).map((g) => ['html', `<img src="${g.src}" alt="${esc(g.alt)}">`])), ['h2', L('Casos de uso', 'Use cases')], ['ul', s.useCases], ['h2', L('Beneficios', 'Benefits')], ['ul', s.benefits.map((b) => `${b.title}: ${b.body}`)]]))
 
   add('/servicios', L('Servicios técnicos y niveles de servicio', 'Technical services and service levels'),
-    L('Siete servicios técnicos y tres niveles de servicio sobre Lumen para digital signage, AV Pro y retail tech: un interlocutor único, compromiso de tiempo explícito y trazabilidad de cada intervención.',
-      'Seven technical services and three service levels on Lumen for digital signage, AV Pro and retail tech: a single point of contact, explicit time commitment and traceability of every intervention.'),
+    L('Siete líneas de servicio y tres niveles de servicio sobre Lumen para digital signage, AV Pro y retail tech: un interlocutor único, compromiso de tiempo explícito y trazabilidad de cada intervención.',
+      'Seven service lines and three service levels on Lumen for digital signage, AV Pro and retail tech: a single point of contact, explicit time commitment and traceability of every intervention.'),
     L('Digital signage, AV Pro y retail tech, con alguien que responde', 'Digital signage, AV Pro and retail tech, with someone who answers'),
     [['h2', L('Cómo escala una incidencia', 'How an incident escalates')], ['ul', levels.map((l) => `${l.title}. ${l.body}`)],
       ['h2', L('Una pantalla en bucle no es un servicio', 'A looping screen is not a service')],

@@ -59,13 +59,29 @@ export default function SectorDetalle({ slug }) {
         <div className="max-w-7xl mx-auto px-5 md:px-8 -mt-10 md:-mt-14 relative z-10">
           <img
             src={sector.heroImage}
-            alt={sector.title}
+            alt={sector.heroAlt || sector.title}
             className="w-full h-64 md:h-96 object-cover rounded-2xl border border-as-stone shadow-xl"
           />
         </div>
       )}
 
       <section className="bg-as-cream py-16 md:py-20 pt-12 md:pt-16">
+        {sector.gallery?.length > 0 && (
+          <div className="max-w-7xl mx-auto px-5 md:px-8 mb-12">
+            <h2 className="text-xs font-bold tracking-[0.22em] uppercase text-as-moss mb-6">
+              {pick('Así se ve en la calle y en tienda', 'How it looks in the street and in store')}
+            </h2>
+            <div className={`grid gap-5 ${sector.gallery.length > 1 ? 'md:grid-cols-2' : 'md:grid-cols-1 max-w-3xl'}`}>
+              {sector.gallery.map((g) => (
+                <figure key={g.src}>
+                  <img src={g.src} alt={g.alt} loading="lazy" width="1600" height="900" className="w-full aspect-video object-cover rounded-2xl border border-as-stone" />
+                  <figcaption className="mt-2 text-xs text-as-black/50">{pick('Imagen ilustrativa.', 'Illustrative image.')}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <h2 className="text-xs font-bold tracking-[0.22em] uppercase text-as-moss mb-6">
             {pick('Aplicaciones prácticas', 'Practical applications')}

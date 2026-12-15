@@ -73,6 +73,9 @@ export function getSectors(pick) {
       slug: 'farmacias',
       icon: Pill,
       heroImage: '/sectores/farmacias-2.jpg',
+      gallery: [
+        { src: '/sectores/centro-estetica-escaparate.jpg', alt: pick('Imagen ilustrativa: clientas ante una pantalla de tratamiento facial en un centro de estética', 'Illustrative image: customers in front of a facial-treatment screen at a beauty centre') }
+      ],
       title: pick('Farmacias', 'Pharmacies'),
       tagline: pick('La salud nunca había sido tan relevante como ahora', 'Health has never mattered more'),
       hero: pick(
@@ -94,7 +97,12 @@ export function getSectors(pick) {
     {
       slug: 'clinicas',
       icon: Stethoscope,
-      heroImage: null,
+      heroImage: '/sectores/clinica-dental-familia-escaparate.jpg',
+      heroAlt: pick('Imagen ilustrativa: una familia mira una pantalla de escaparate de una clínica dental', 'Illustrative image: a family looks at a clinic shop-window screen'),
+      gallery: [
+        { src: '/sectores/clinica-dental-sonrie-otono.jpg', alt: pick('Imagen ilustrativa: peatones ante una pantalla de campaña de revisión dental en el escaparate de una clínica', 'Illustrative image: passers-by in front of a dental check-up campaign on a clinic window screen') },
+        { src: '/sectores/clinica-veterinaria-escaparate.jpg', alt: pick('Imagen ilustrativa: una familia ante la pantalla de una clínica veterinaria', 'Illustrative image: a family in front of a veterinary clinic screen') }
+      ],
       title: pick('Clínicas', 'Clinics'),
       tagline: pick('Comunicación clara en cada sala de espera', 'Clear communication in every waiting room'),
       hero: pick(
