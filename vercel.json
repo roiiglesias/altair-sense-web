@@ -1,6 +1,46 @@
 {
   "redirects": [
     {
+      "source": "/downloads/nuvsense-viajes.pdf",
+      "destination": "/downloads/nuvsense-onepager-agencias-de-viajes.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-farma-health.pdf",
+      "destination": "/downloads/nuvsense-onepager-farmacias.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-hoteles.pdf",
+      "destination": "/downloads/nuvsense-onepager-hoteles.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-moda-fashion.pdf",
+      "destination": "/downloads/nuvsense-onepager-moda.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-restauracion.pdf",
+      "destination": "/downloads/nuvsense-onepager-cafeterias.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-sports.pdf",
+      "destination": "/downloads/nuvsense-onepager-deporte.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-surf.pdf",
+      "destination": "/downloads/nuvsense-onepager-surf.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/nuvsense-inmobiliarias.pdf",
+      "destination": "/downloads/nuvsense-onepager-inmobiliarias.pdf",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
