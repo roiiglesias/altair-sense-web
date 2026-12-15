@@ -5,6 +5,7 @@ import { Eyebrow } from '../components/Bits.jsx'
 import { Link, useRouter } from '../lib/router.jsx'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
 import { solutionSections } from '../data/solutions.js'
+import { lumenIntegrator } from '../data/lumenText.js'
 import { Check, ArrowRight, Globe2, Users, TrendingUp } from 'lucide-react'
 
 export default function Soluciones() {
@@ -116,6 +117,7 @@ export default function Soluciones() {
               "It's not just signage: we use digital signage, data, AI and retail tech to build relevant experiences that convert, with impact on content, inventory and maintenance in any country you operate in."
             )}
           </p>
+          <p className="mt-4 text-base text-as-cream/55 max-w-2xl leading-relaxed">{lumenIntegrator(pick)}</p>
         </div>
       </section>
 

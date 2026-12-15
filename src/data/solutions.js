@@ -1,3 +1,4 @@
+import { cmsText } from './lumenText.js'
 import { Monitor, LayoutGrid, Cpu, Radar, LineChart, Wrench, HardHat, FileEdit } from 'lucide-react'
 
 // pick(es, en) llega desde useLang() de cada página/componente que lo use.
@@ -25,10 +26,7 @@ export function solutionSections(pick) {
       navLabel: pick('CMS', 'CMS'),
       icon: LayoutGrid,
       title: pick('CMS de gestión de contenidos', 'Content management system (CMS)'),
-      body: pick(
-        'Una plataforma CMS propia para crear, programar y publicar contenido en toda tu red de pantallas desde un único panel.',
-        'A proprietary CMS platform to create, schedule and publish content across your entire screen network from a single dashboard.'
-      ),
+      body: cmsText(pick),
       points: [
         pick('Gestión desde el móvil o el escritorio', 'Manage from mobile or desktop'),
         pick('Plantillas y programación por reglas', 'Templates and rule-based scheduling'),
@@ -42,8 +40,8 @@ export function solutionSections(pick) {
       icon: Cpu,
       title: pick('Retail Tech', 'Retail Tech'),
       body: pick(
-        'Sensores, sistemas de fila única, gestión de turnos y demás tecnología que conecta lo físico con el dato, integrada en una sola plataforma.',
-        'Sensors, single-queue systems, turn management and other technology that connects the physical store with data, integrated into one platform.'
+        'Sensores, sistemas de fila única, gestión de turnos y demás tecnología que conecta lo físico con el dato, y que Lumen integra y monitoriza.',
+        'Sensors, single-queue systems, turn management and other technology that connects the physical store with data, which Lumen integrates and monitors.'
       ),
       points: [
         pick('Sistemas de fila única y gestión de turnos', 'Single-queue and turn management systems'),
@@ -57,8 +55,8 @@ export function solutionSections(pick) {
       icon: Radar,
       title: pick('Retail Media', 'Retail Media'),
       body: pick(
-        'Nuestro CMS y nuestra estrategia de retail media permiten construir una comunicación sólida en tienda, dentro y fuera de ella: útil para supermercados, bricolaje, deporte, petcare, perfumería y cosmética, y cualquier retailer que distribuya varias marcas.',
-        'Our CMS and retail media strategy help build solid in-store and out-of-store communication: useful for supermarkets, DIY, sports, pet care, perfumery and cosmetics, and any retailer distributing multiple brands.'
+        'Nuestra estrategia de retail media y el CMS con el que trabajamos permiten construir una comunicación sólida en tienda, dentro y fuera de ella: útil para supermercados, bricolaje, deporte, petcare, perfumería y cosmética, y cualquier retailer que distribuya varias marcas.',
+        'Our retail media strategy and the CMS we work with help build solid in-store and out-of-store communication: useful for supermarkets, DIY, sports, pet care, perfumery and cosmetics, and any retailer distributing multiple brands.'
       ),
       image: '/brand/retail-media-diagram.jpg',
       photo: '/sectores/retail-media-entrada.jpg',
@@ -76,8 +74,8 @@ export function solutionSections(pick) {
       icon: LineChart,
       title: pick('Retail Analytics', 'Retail Analytics'),
       body: pick(
-        'Paneles que cruzan tráfico, conversión y ticket medio por tienda, franja horaria y campaña, para decidir con datos, no con intuición.',
-        'Dashboards that cross footfall, conversion and average ticket by store, time slot and campaign, so you decide with data, not gut feeling.'
+        'Paneles que cruzan tráfico, conversión y ticket medio por tienda, franja horaria y campaña, para decidir con datos, no con intuición. Lumen recibe los datos de retail analytics y los lleva a tu herramienta de BI o a tu data lake.',
+        'Dashboards that cross footfall, conversion and average ticket by store, time slot and campaign, so you decide with data, not gut feeling. Lumen receives retail analytics data and takes it to your BI tool or data lake.'
       ),
       points: [
         pick('Comparativa entre tiendas y mercados', 'Store and market comparison'),

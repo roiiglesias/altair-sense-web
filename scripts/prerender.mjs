@@ -8,6 +8,7 @@ import { getSectors } from '../src/data/sectors.js'
 import { solutionSections } from '../src/data/solutions.js'
 import { serviceLevels } from '../src/data/servicios.js'
 import { serviceDetails, euFramework, FRAMEWORK_NOTE } from '../src/data/serviceDetail.js'
+import { lumenIntegrator, lumenShort } from '../src/data/lumenText.js'
 import { legalPage } from '../src/data/legal.js'
 import { markdownToHtml, extractFaq } from '../src/lib/markdown.js'
 import { buildUrl, seoTitle } from '../src/lib/urls.js'
@@ -67,7 +68,7 @@ function buildPages(lang) {
     L('Digital signage, CMS, retail tech, retail media, retail analytics, instalación, mantenimiento y gestión de contenidos. Una plataforma para impulsar resultados de venta y experiencia de cliente.',
       'Digital signage, CMS, retail tech, retail media, retail analytics, installation, maintenance and content management. One platform to drive sales and customer experience results.'),
     L('Digital signage, retail media y retail tech, con foco en resultado', 'Digital signage, retail media and retail tech, focused on results'),
-    [...solutions.flatMap((s) => [['h2', s.title], ['p', s.body], ['ul', s.points]]),
+    [['p', lumenIntegrator(L)], ...solutions.flatMap((s) => [['h2', s.title], ['p', s.body], ['ul', s.points]]),
       ['h2', L('Retail media en tienda, con la pantalla encendida', 'In-store retail media, with the screen on')],
       ['p', L('Para vender espacio a marcas hace falta medir bien, y eso empieza por saber que la pantalla estaba encendida y qué se emitió. Navori comparte con Lumen, mediante API, cualquier incidencia reportable y parametrizada, lo que nos permite conocer patrones por modelo de equipamiento y entorno; por eso apostamos por Navori para proyectos de retail media, con mantenimiento y SLA como parte del servicio. Es una tesis, no un dato medido.', 'To sell space to brands you need to measure well, and that starts with knowing the screen was on and what played. Navori shares with Lumen, through an API, any reportable and configured incident, which lets us see behaviour patterns by equipment model and environment; that is why we back Navori for retail media projects, with maintenance and SLA as part of the service. It is a thesis, not a measured fact.')],
       ['html', `<p><a href="${urlPath('/knowledge-base/retail-media-en-tienda-fisica-que-demostrar', lang)}">${L('Retail media en tienda: qué demostrar', 'In-store retail media: what to prove')}</a> · <a href="${urlPath('/knowledge-base/retail-media-tienda-medicion-iab-europe-footfall-pantalla-encendida', lang)}">${L('Medición de IAB Europe y pantalla encendida', 'IAB Europe measurement and screen-on')}</a> · <a href="${urlPath('/knowledge-base/retail-media-parafarmacia-perfumeria-seis-preguntas-medicion', lang)}">${L('Seis preguntas en parafarmacia y perfumería', 'Six questions in parapharmacy and perfumery')}</a></p>`]])
@@ -76,7 +77,7 @@ function buildPages(lang) {
     L('Digital signage y retail tech para moda, supermercados, deporte, farmacias, clínicas, hospitales, hoteles, automoción, comunicación corporativa, viajes, restauración e inmobiliarias.',
       'Digital signage and retail tech for fashion, supermarkets, sports, pharmacies, clinics, hospitals, hotels, automotive, corporate communication, travel, food service and real estate.'),
     L('Pensado para retail físico, en cualquier vertical', 'Built for physical retail, across verticals'),
-    [['ul', sectors.map((s) => `${s.title}: ${s.tagline}`)]])
+    [['html', sectors.map((s) => `<article><h2><a href="${urlPath('/sectores/' + s.slug, lang)}">${esc(s.title)}</a></h2><p><strong>${esc(s.tagline)}</strong></p><p>${esc(s.hero)}</p></article>`).join('\n')]])
 
   sectors.forEach((s) => add(`/sectores/${s.slug}`, L(`${s.title}: digital signage y retail tech`, `${s.title}: digital signage and retail tech`), s.hero, s.title,
     [['p', s.tagline], ...(s.heroImage ? [['html', `<img src="${s.heroImage}" alt="${esc(s.heroAlt || s.title)}">`]] : []), ...((s.gallery || []).map((g) => ['html', `<img src="${g.src}" alt="${esc(g.alt)}">`])), ['h2', L('Casos de uso', 'Use cases')], ['ul', s.useCases], ['h2', L('Beneficios', 'Benefits')], ['ul', s.benefits.map((b) => `${b.title}: ${b.body}`)]]))
@@ -106,10 +107,9 @@ function buildPages(lang) {
   ], [{ '@context': 'https://schema.org', '@type': 'Service', name: d.title, description: d.intro, provider: { '@type': 'Organization', name: 'NUVsense', url: SITE } }]))
 
   add('/lumen', L('Lumen: la plataforma de NUVsense para retail', 'Lumen: the NUVsense platform for retail'),
-    L('Lumen es la plataforma y el cerebro matriz de NUVsense: CRM, pedidos, facturación, inventario, ticketing de incidencias N1-N3, partes de trabajo, informes de SLA e IA para digital signage y retail tech.',
-      'Lumen is the NUVsense platform and core brain: CRM, orders, invoicing, inventory, N1-N3 incident ticketing, work orders, SLA reports and AI for digital signage and retail tech.'),
+    lumenShort(L),
     L('La plataforma que orquesta tu retail', 'The platform that orchestrates your retail'),
-    [['p', L('Lumen conecta clientes, pedidos, facturación, inventario, incidencias y mantenimiento en una sola capa, con IA gestionada con criterio. AI-ready, AI-agnostic.', 'Lumen connects clients, orders, invoicing, inventory, incidents and maintenance in a single layer, with AI managed with judgement. AI-ready, AI-agnostic.')],
+    [['p', lumenIntegrator(L)],
       ['h2', L('¿Qué hace Lumen?', 'What does Lumen do?')],
       ['ul', [
         L('CRM de clientes y cuentas: contactos, cuentas, oportunidades y seguimiento comercial en un único sitio, con el histórico de cada cliente.', 'Client and account CRM: contacts, accounts, opportunities and sales follow-up in one place, with each client history.'),
@@ -117,7 +117,9 @@ function buildPages(lang) {
         L('Inventario del parque instalado: ficha por equipo con serie, modelo, garantía calculada, ubicación y trazabilidad hasta su instalación de origen.', 'Installed-base inventory: per-device record with serial number, model, calculated warranty, location and traceability back to its installation.'),
         L('Ticketing de incidencias N1 · N2 · N3: portal público sin credenciales y asistente de IA, triaje automático, SLA configurable y escalada coordinada al fabricante.', 'N1 · N2 · N3 incident ticketing: public portal with no credentials and an AI assistant, automatic triage, configurable SLA and coordinated manufacturer escalation.'),
         L('Intervenciones y partes de trabajo: planificación en mapa, checklists obligatorios, lectura de serie y MAC por IA desde la etiqueta y firma digital del cliente.', 'Interventions and work orders: map planning, mandatory checklists, AI reading of serial and MAC from the label and digital client sign-off.'),
-        L('Gestión operativa del CMS: integración por webhooks con el CMS de cada fabricante, sin obligar al cliente a cambiar de herramienta.', "CMS operational management: webhook integration with each manufacturer's CMS, without forcing the client to change tools."),
+        L('Conexión con tu CMS: hoy sincroniza con Navori cada 5 minutos y recibe datos de otros CMS por webhook, sin obligarte a cambiar de herramienta.', 'Connection to your CMS: today it syncs with Navori every 5 minutes and receives data from other CMSs via webhooks, without forcing you to change tools.'),
+        L('API de datos abierta: solo lectura, en CSV, JSON y NDJSON, con token limitable y revocable y carga incremental; comercial, facturación, stock, equipos con garantía, incidencias con SLA, proyectos y estado de pantallas.', 'Open data API: read-only, in CSV, JSON and NDJSON, with a scopable, revocable token and incremental loading; sales, invoicing, stock, equipment under warranty, incidents with SLA, projects and screen status.'),
+        L('Correo a incidencias y leads: el correo que llega a soporte y a comercial se registra como incidencia o lead, con su histórico.', 'Email to incidents and leads: email arriving at support and sales is logged as an incident or lead, with its history.'),
         L('Dashboards e informes de SLA: cumplimiento de SLA, incidencias por tipo y porcentaje de resolución remota, como cifra que el cliente consulta.', 'Dashboards and SLA reports: SLA compliance, incidents by type and remote-resolution rate, as a figure the client can check.'),
         L('Base de conocimiento viva: cada incidencia resuelta alimenta conocimiento reutilizable para el siguiente caso.', 'Living knowledge base: every solved incident feeds reusable knowledge for the next case.'),
         L('Portal de cliente: el cliente consulta sus incidencias, su parque y las novedades sin depender de una llamada.', 'Client portal: the client checks their incidents, installed base and updates without relying on a call.')]],
@@ -175,7 +177,7 @@ function buildPages(lang) {
   })
 
   const T = (r, k) => (lang === 'en' ? r[`${k}_en`] || r[`${k}_es`] : r[`${k}_es`])
-  add('/noticias', L('Noticias', 'News'), L('Noticias de NUVsense sobre digital signage, retail media y retail tech.', 'NUVsense news on digital signage, retail media and retail tech.'), L('Noticias', 'News'), [['ul', news.map((n) => T(n, 'title'))]])
+  add('/noticias', L('Noticias', 'News'), L('Noticias de NUVsense sobre digital signage, retail media y retail tech.', 'NUVsense news on digital signage, retail media and retail tech.'), L('Noticias', 'News'), [['html', news.map((n) => `<article><h2><a href="${urlPath('/noticias/' + n.slug, lang)}">${esc(T(n, 'title'))}</a></h2>${byline(n.published_at, null, lang)}<p>${esc(T(n, 'excerpt') || '')}</p></article>`).join('\n')]])
   const relatedHtml = (a) => {
     const others = kb.filter((o) => o.slug !== a.slug).slice(0, 3)
     if (!others.length) return ''
@@ -183,7 +185,7 @@ function buildPages(lang) {
   }
   const kbHref = (a) => urlPath(`/knowledge-base/${a.slug}`, lang)
   add('/knowledge-base', 'Knowledge Base', L('Guías, casos de éxito y descargables de NUVsense sobre digital signage, retail media y retail tech.', 'NUVsense guides, case studies and downloads on digital signage, retail media and retail tech.'), 'Knowledge Base',
-    [['html', kb.map((a) => `<article><h2><a href="${kbHref(a)}">${esc(T(a, 'title'))}</a></h2>${a.cover_image_url ? `<img src="${esc(a.cover_image_url)}" alt="${esc(T(a, 'cover_alt') || '')}" width="1600" height="900">` : ''}<p>${esc(T(a, 'summary') || '')}</p></article>`).join('\n')]],
+    [['html', kb.map((a) => `<article><h2><a href="${kbHref(a)}">${esc(T(a, 'title'))}</a></h2>${byline(a.published_at || a.created_at, a.author, lang)}${a.cover_image_url ? `<img src="${esc(a.cover_image_url)}" alt="${esc(T(a, 'cover_alt') || '')}" width="1600" height="900">` : ''}<p>${esc(T(a, 'summary') || '')}</p></article>`).join('\n')]],
     [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: kb.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + kbHref(a), name: T(a, 'title') })) }])
 
   news.forEach((n) => add(`/noticias/${n.slug}`, T(n, 'title'), T(n, 'excerpt') || T(n, 'title'), T(n, 'title'), [['html', byline(n.published_at, null, lang)], ['html', markdownToHtml(T(n, 'body') || '')]],
@@ -236,7 +238,13 @@ for (const lang of ['es', 'en']) {
     const ld = [...crumbs, ...p.extraLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n    ')
     const alt = `<link rel="alternate" hreflang="es" href="${esUrl}" />\n    <link rel="alternate" hreflang="en" href="${enUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${esUrl}" />`
 
-    let html = template
+    let tpl = template
+    if (lang === 'en') {
+      tpl = tpl
+        .replace(/("description": ")Digital signage, retail media y retail tech:[^"]*(")/, '$1Digital signage, retail media and retail tech: digital signage, content management system, inventory and stock control, and corrective, predictive and preventive maintenance for physical retail.$2')
+        .replace('"Cartelería digital"', '"Digital signs"').replace('"Gestión de contenidos digitales"', '"Digital content management"').replace('"Control de inventario"', '"Inventory control"').replace('"Gestión de stock"', '"Stock management"').replace('"Mantenimiento predictivo"', '"Predictive maintenance"').replace('"Mantenimiento preventivo"', '"Preventive maintenance"').replace('"Mantenimiento correctivo"', '"Corrective maintenance"')
+    }
+    let html = tpl
       .replace('<html lang="es">', `<html lang="${lang}">`)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle)}</title>`)
       .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(p.description)}$2`)
@@ -275,7 +283,8 @@ const llms = `# NUVsense
 ${E.sol}
 - [Servicios técnicos y niveles de servicio](${SITE}/servicios): siete líneas de servicio con página propia, tres niveles (N1 remoto, N2 análisis, N3 fabricante) y SLA de 4 h, 8 h, NBD y 2NBD
 ${E.serv}
-- [Lumen](${SITE}/lumen): plataforma de CRM, pedidos, facturación, inventario, ticketing y mantenimiento
+- [Lumen](${SITE}/lumen): ${lumenShort((es_, en_) => es_)}
+  English: ${lumenShort((es_, en_) => en_)}
 - [Acceso a Lumen](https://lumen.nuvsense.com): aplicación de Lumen para clientes y equipo
 
 ## Sectores
@@ -296,7 +305,7 @@ ${news.map((n) => `- [${n.title_es}](${SITE}/noticias/${n.slug}): ${n.excerpt_es
 ${N.sol}
 - [Technical services and service levels](${SITE}/en/services): seven service lines with their own page, three levels (N1 remote, N2 analysis, N3 manufacturer) and SLAs of 4 h, 8 h, NBD and 2NBD
 ${N.serv}
-- [Lumen](${SITE}/en/lumen): CRM, orders, invoicing, inventory, ticketing and maintenance platform
+- [Lumen](${SITE}/en/lumen): ${lumenShort((es_, en_) => en_)}
 - [Lumen access](https://lumen.nuvsense.com): the Lumen application for clients and team
 
 ### Sectors

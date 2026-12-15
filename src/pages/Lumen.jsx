@@ -5,8 +5,10 @@ import Seo, { SITE_URL } from '../components/Seo.jsx'
 import { LUMEN_URL, openQuickContact } from '../lib/links.js'
 import {
   ExternalLink, Users, ReceiptText, ShoppingCart, Boxes, LifeBuoy, ClipboardCheck, BarChart3,
-  Sparkles, Plug, BookOpen, Globe, MonitorCheck, ArrowRight
+  Sparkles, Plug, BookOpen, Globe, MonitorCheck, ArrowRight, Mail
 } from 'lucide-react'
+
+import { lumenIntegrator, lumenShort } from '../data/lumenText.js'
 
 export default function Lumen() {
   const { pick } = useLang()
@@ -17,7 +19,9 @@ export default function Lumen() {
     [Boxes, pick('Inventario del parque instalado', 'Installed-base inventory'), pick('Ficha por equipo con serie, modelo, garantía calculada, ubicación y trazabilidad hasta su instalación de origen.', 'Per-device record with serial number, model, calculated warranty, location and traceability back to its installation.')],
     [LifeBuoy, pick('Ticketing de incidencias N1 · N2 · N3', 'N1 · N2 · N3 incident ticketing'), pick('Portal público sin credenciales y asistente de IA, triaje automático, SLA configurable y escalada coordinada al fabricante.', 'Public portal with no credentials and an AI assistant, automatic triage, configurable SLA and coordinated manufacturer escalation.')],
     [ClipboardCheck, pick('Intervenciones y partes de trabajo', 'Interventions and work orders'), pick('Planificación en mapa, checklists obligatorios, lectura de serie y MAC por IA desde la etiqueta y firma digital del cliente.', 'Map planning, mandatory checklists, AI reading of serial and MAC from the label and digital client sign-off.')],
-    [MonitorCheck, pick('Gestión operativa del CMS', 'CMS operational management'), pick('Integración por webhooks con el CMS de cada fabricante, sin obligar al cliente a cambiar de herramienta.', "Webhook integration with each manufacturer's CMS, without forcing the client to change tools.")],
+    [MonitorCheck, pick('Conexión con tu CMS', 'Connection to your CMS'), pick('Hoy sincroniza con Navori cada 5 minutos y recibe datos de otros CMS por webhook, sin obligarte a cambiar de herramienta.', 'Today it syncs with Navori every 5 minutes and receives data from other CMSs via webhooks, without forcing you to change tools.')],
+    [Plug, pick('API de datos abierta', 'Open data API'), pick('Solo lectura, en CSV, JSON y NDJSON, con token limitable y revocable y carga incremental: comercial, facturación, stock, equipos con garantía, incidencias con SLA, proyectos y estado de pantallas.', 'Read-only, in CSV, JSON and NDJSON, with a scopable, revocable token and incremental loading: sales, invoicing, stock, equipment under warranty, incidents with SLA, projects and screen status.')],
+    [Mail, pick('Correo a incidencias y leads', 'Email to incidents and leads'), pick('El correo que llega a soporte y a comercial se registra como incidencia o lead, con su histórico.', 'Email arriving at support and sales is logged as an incident or lead, with its history.')],
     [BarChart3, pick('Dashboards e informes de SLA', 'Dashboards and SLA reports'), pick('Cumplimiento de SLA, incidencias por tipo y porcentaje de resolución remota, como cifra que el cliente consulta.', 'SLA compliance, incidents by type and remote-resolution rate, as a figure the client can check.')],
     [BookOpen, pick('Base de conocimiento viva', 'Living knowledge base'), pick('Cada incidencia resuelta alimenta conocimiento reutilizable para el siguiente caso.', 'Every solved incident feeds reusable knowledge for the next case.')],
     [Globe, pick('Portal de cliente', 'Client portal'), pick('El cliente consulta sus incidencias, su parque y las novedades sin depender de una llamada.', 'The client checks their incidents, installed base and updates without relying on a call.')]
@@ -34,7 +38,7 @@ export default function Lumen() {
     name: 'Lumen',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    description: 'Lumen es la plataforma de NUVsense para CRM, pedidos, facturación, inventario del parque instalado, ticketing de incidencias y mantenimiento de digital signage y retail tech.',
+    description: lumenShort(pick),
     url: `${SITE_URL}/lumen`,
     publisher: { '@type': 'Organization', name: 'NUVsense', url: SITE_URL }
   }
@@ -43,10 +47,7 @@ export default function Lumen() {
     <div>
       <Seo
         title={pick('Lumen: la plataforma de NUVsense para retail', 'Lumen: the NUVsense platform for retail')}
-        description={pick(
-          'Lumen es la plataforma y el cerebro matriz de NUVsense: CRM, pedidos, facturación, inventario, ticketing de incidencias N1-N3, partes de trabajo, informes de SLA e IA para digital signage y retail tech.',
-          'Lumen is the NUVsense platform and core brain: CRM, orders, invoicing, inventory, N1-N3 incident ticketing, work orders, SLA reports and AI for digital signage and retail tech.'
-        )}
+        description={lumenShort(pick)}
         path="/lumen"
         jsonLd={jsonLd}
       />
@@ -60,10 +61,7 @@ export default function Lumen() {
             <span className="text-as-lime">{pick('orquesta tu retail', 'orchestrates your retail')}</span>
           </h1>
           <p className="mt-6 text-lg text-as-cream/70 max-w-2xl leading-relaxed">
-            {pick(
-              'Lumen es el cerebro matriz de NUVsense: conecta clientes, pedidos, facturación, inventario, incidencias y mantenimiento en una sola capa, con IA gestionada con criterio y al servicio del retail y otros entornos físicos.',
-              'Lumen is the core brain of NUVsense: it connects clients, orders, invoicing, inventory, incidents and maintenance in a single layer, with AI managed with judgement, serving retail and other physical environments.'
-            )}
+            {lumenIntegrator(pick)}
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a href={LUMEN_URL} target="_blank" rel="noreferrer"

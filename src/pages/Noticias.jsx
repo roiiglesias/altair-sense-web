@@ -79,6 +79,7 @@ export default function Noticias() {
                   {p.published_at && (
                     <p className="text-xs font-bold text-as-moss uppercase tracking-wide mb-2">
                       {new Date(p.published_at).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                      <span className="text-as-black/45"> · {pick('Equipo NUVsense', 'NUVsense team')}</span>
                     </p>
                   )}
                   <h3 className="font-display font-extrabold text-lg text-as-black mb-2">

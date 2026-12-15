@@ -182,6 +182,7 @@ function ArticleCard({ a, featured = false, caseStudy = false }) {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold uppercase tracking-wide text-as-black/45 mb-3">
           {a.category && !caseStudy && <span className="text-as-moss">{a.category}</span>}
           {date && <span>{date}</span>}
+          <span>{a.author && a.author !== 'Equipo NUVsense' ? a.author : pick('Equipo NUVsense', 'NUVsense team')}</span>
           {body && <span className="inline-flex items-center gap-1"><Clock size={12} /> {readingMinutes(body)} min</span>}
         </div>
         <h3 className={`font-display font-extrabold text-as-black mb-2 leading-snug ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
