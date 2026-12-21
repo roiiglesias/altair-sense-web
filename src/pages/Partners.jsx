@@ -21,6 +21,8 @@ const CORE_PARTNERS = [
   { name: 'Flame Analytics', logo: '/partners/flame-analytics.png', w: 158, h: 31 }
 ]
 
+import { partnerNotes, partnerNotesIntro } from '../data/partnerNotes.js'
+
 export default function Partners() {
   const { pick, t } = useLang()
   const [partners, setPartners] = useState(null)
@@ -78,7 +80,7 @@ export default function Partners() {
         </div>
 
         <div className="max-w-7xl mx-auto px-5 md:px-8 mt-14 pt-14 border-t border-white/10">
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-as-lime mb-10">{pick('Ecosistema de partners certificados', 'Certified partner ecosystem')}</p>
+          <p className="text-xs font-bold tracking-[0.22em] uppercase text-as-lime mb-10">{pick('Ecosistema de partners', 'Partner ecosystem')}</p>
           <p className="text-sm text-as-cream/60 -mt-6 mb-10 max-w-2xl">{pick('Alianzas con TCL, Sony y Nunsys, junto a Navori Labs y el resto de nuestro ecosistema.', 'Alliances with TCL, Sony and Nunsys, alongside Navori Labs and the rest of our ecosystem.')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-14 items-center">
             {CORE_PARTNERS.map((p) => (
@@ -105,6 +107,18 @@ export default function Partners() {
               ))}
             </div>
           )}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-5 md:px-8 mt-14 pt-14 border-t border-white/10">
+          <p className="text-sm text-as-cream/60 mb-8 max-w-2xl">{partnerNotesIntro(pick)}</p>
+          <dl className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+            {partnerNotes(pick).map(([name, text]) => (
+              <div key={name}>
+                <dt className="font-display font-extrabold text-lg text-as-lime">{name}</dt>
+                <dd className="mt-1 text-sm text-as-cream/70 leading-relaxed">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </div>

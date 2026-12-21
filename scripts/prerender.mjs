@@ -8,6 +8,7 @@ import { getSectors } from '../src/data/sectors.js'
 import { solutionSections } from '../src/data/solutions.js'
 import { serviceLevels } from '../src/data/servicios.js'
 import { serviceDetails, euFramework, FRAMEWORK_NOTE } from '../src/data/serviceDetail.js'
+import { partnerNotes, partnerNotesIntro } from '../src/data/partnerNotes.js'
 import { lumenIntegrator, lumenShort } from '../src/data/lumenText.js'
 import { legalPage } from '../src/data/legal.js'
 import { markdownToHtml, extractFaq } from '../src/lib/markdown.js'
@@ -155,6 +156,8 @@ function buildPages(lang) {
       ['p', L('Alianzas con TCL, Sony y Nunsys, junto a Navori Labs y el resto de nuestro ecosistema.', 'Alliances with TCL, Sony and Nunsys, alongside Navori Labs and the rest of our ecosystem.')],
       ['h2', L('Ecosistema de partners', 'Partner ecosystem')],
       ['ul', ['Navori Labs', 'TCL', 'Sony', 'Nunsys', 'LG', 'Philips', 'Hisense', 'Unilumin', 'Hikvision', 'Milesight', 'Flame Analytics']],
+      ['p', partnerNotesIntro(L)],
+      ['ul', partnerNotes(L).map(([n, t]) => `${n}: ${t}`)],
       ['html', `<p><a href="${urlPath('/lumen', lang)}">Lumen</a> · <a href="${urlPath('/servicios', lang)}">${L('Servicios técnicos', 'Technical services')}</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]])
 
   add('/contacto', L('Contacto', 'Contact'),
