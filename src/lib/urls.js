@@ -33,6 +33,7 @@ export const KB_EN_SLUGS = {
   'precio-estanteria-pantalla-caja-rebajas-precio-de-referencia': 'one-price-shelf-screen-till-sales-reference-price',
   'retail-media-tienda-medicion-iab-europe-footfall-pantalla-encendida': 'in-store-retail-media-measurement-iab-europe-footfall-screen-on',
   'retail-media-parafarmacia-perfumeria-seis-preguntas-medicion': 'in-store-retail-media-parapharmacy-perfumery-six-questions-measurement',
+  'carteleria-digital-moda-deporte-tienda-fisica-2027': 'digital-signage-fashion-sports-physical-stores-2027',
   'que-incluir-sla-mantenimiento-digital-signage': 'what-to-include-digital-signage-maintenance-contract-sla'
 }
 

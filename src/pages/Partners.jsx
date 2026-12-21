@@ -80,7 +80,7 @@ export default function Partners() {
         </div>
 
         <div className="max-w-7xl mx-auto px-5 md:px-8 mt-14 pt-14 border-t border-white/10">
-          <p className="text-xs font-bold tracking-[0.22em] uppercase text-as-lime mb-10">{pick('Ecosistema de partners', 'Partner ecosystem')}</p>
+          <p className="text-xs font-bold tracking-[0.22em] uppercase text-as-lime mb-10">{pick('Ecosistema de partners certificados', 'Certified partner ecosystem')}</p>
           <p className="text-sm text-as-cream/60 -mt-6 mb-10 max-w-2xl">{pick('Alianzas con TCL, Sony y Nunsys, junto a Navori Labs y el resto de nuestro ecosistema.', 'Alliances with TCL, Sony and Nunsys, alongside Navori Labs and the rest of our ecosystem.')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-14 items-center">
             {CORE_PARTNERS.map((p) => (
