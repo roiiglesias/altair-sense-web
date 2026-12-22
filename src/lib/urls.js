@@ -16,6 +16,7 @@ export const EN_SLUGS = {
 // Slugs en inglés de los artículos de la Knowledge Base (slug en Supabase -> slug en /en/).
 // Un artículo nuevo sin entrada aquí conserva su slug en /en/ hasta que se añada.
 export const KB_EN_SLUGS = {
+  'perfumerias-belleza-despues-del-pico-black-friday-navidad-pantallas': 'perfumeries-beauty-after-the-peak-black-friday-christmas-screens',
   'que-es-connected-retail-strategy': 'what-is-connected-retail-strategy',
   'carteleria-digital-salud-clinicas-parafarmacia-perfumeria': 'digital-signage-health-clinics-parapharmacy-perfumery',
   'retail-media-en-tienda-fisica-que-demostrar': 'in-store-retail-media-what-to-prove',
