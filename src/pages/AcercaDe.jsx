@@ -261,16 +261,21 @@ export default function AcercaDe() {
           <div className="grid md:grid-cols-2 gap-8 mt-12">
             {teamMembers(pick).map((m) => (
               <article key={m.id} className="grid sm:grid-cols-[220px_1fr] gap-6 border border-white/10 rounded-2xl overflow-hidden bg-white/[0.03]">
-                <picture>
-                  <source srcSet={`${m.photo}.webp`} type="image/webp" />
-                  <img src={`${m.photo}.jpg`} alt={`${m.name}, ${m.role}`} width="900" height="1125" loading="lazy"
-                    className="w-full h-full object-cover object-top sm:min-h-[300px] max-h-[360px] sm:max-h-none" />
-                </picture>
+                <figure className="relative bg-as-black sm:min-h-[340px]">
+                  <picture>
+                    <source srcSet={`${m.photo}.webp`} type="image/webp" />
+                    <img src={`${m.photo}.jpg`} alt={`${m.name}, ${m.role}`} width="900" height="1125" loading="lazy"
+                      className="w-full h-full object-cover object-top block" />
+                  </picture>
+                  <div className="absolute inset-0 bg-gradient-to-t from-as-black/80 via-transparent to-as-moss/20 pointer-events-none" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-as-cream">
+                    <h3 className="font-display font-extrabold text-xl">{m.name}</h3>
+                    <p className="text-xs tracking-[0.18em] uppercase text-as-lime mt-1">{m.role}</p>
+                  </figcaption>
+                </figure>
                 <div className="p-6 sm:pl-0 flex flex-col">
                   <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-as-lime">{m.area}</p>
-                  <h3 className="font-display font-extrabold text-2xl mt-2">{m.name}</h3>
-                  <p className="text-as-cream/70 text-sm mt-1">{m.role}</p>
-                  <p className="text-as-cream/60 text-sm leading-relaxed mt-4 flex-1">{m.bio}</p>
+                  <p className="text-as-cream/60 text-sm leading-relaxed mt-3 flex-1">{m.bio}</p>
                   <p className="text-xs text-as-cream/45 mt-4">{m.topic}</p>
                   <button
                     type="button"
