@@ -1,7 +1,10 @@
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { Eyebrow, Divider } from '../components/Bits.jsx'
 import Seo from '../components/Seo.jsx'
-import { Target, Eye, Handshake } from 'lucide-react'
+import { useState } from 'react'
+import { Target, Eye, Handshake, Wrench, Truck, Briefcase, Sparkles, Mail } from 'lucide-react'
+import TeamContact from '../components/TeamContact.jsx'
+import { teamMembers, teamAreas, aiBasedTitle, aiBasedText, teamIntro } from '../data/team.js'
 
 const CLIENT_PROJECTS = [
   'Pull&Bear', 'Lefties', 'Stradivarius', 'Zara Home', 'Carrefour', 'Desigual', 'Mercedes-Benz', 'Mapfre',
@@ -20,6 +23,8 @@ const ALLIANCES = (pick) => [
 
 export default function AcercaDe() {
   const { pick, t } = useLang()
+  const [contactWith, setContactWith] = useState(null)
+  const areaIcons = { operaciones: Truck, comercial: Briefcase, mantenimiento: Wrench }
 
   const values = [
     {
@@ -98,6 +103,35 @@ export default function AcercaDe() {
               <p className="text-as-black/60 leading-relaxed text-sm">{v.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-white border-y border-as-stone py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <Eyebrow tone="moss">{pick('Cómo trabajamos', 'How we work')}</Eyebrow>
+          <Divider className="my-5 bg-as-moss" />
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl text-as-black leading-tight max-w-3xl">
+            {pick('Operaciones, comercial y mantenimiento: un equipo, un mismo resultado', 'Operations, sales and maintenance: one team, one result')}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6 mt-12">
+            {teamAreas(pick).map((a) => {
+              const Icon = areaIcons[a.id]
+              return (
+                <div key={a.id} className="border border-as-stone rounded-2xl p-8 bg-as-cream/40">
+                  <Icon size={26} className="text-as-moss mb-5" strokeWidth={1.75} />
+                  <h3 className="font-display font-extrabold text-xl text-as-black mb-2">{a.title}</h3>
+                  <p className="text-as-black/60 leading-relaxed text-sm">{a.body}</p>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-8 rounded-2xl bg-as-black text-as-cream p-8 md:p-10 grid md:grid-cols-[auto_1fr] gap-6 items-start">
+            <Sparkles size={30} className="text-as-lime" strokeWidth={1.75} />
+            <div>
+              <h3 className="font-display font-extrabold text-2xl">{aiBasedTitle(pick)}</h3>
+              <p className="mt-3 text-as-cream/70 leading-relaxed max-w-3xl">{aiBasedText(pick)}</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -215,6 +249,43 @@ export default function AcercaDe() {
           </div>
         </div>
       </section>
+
+      <section id="equipo" className="bg-as-black text-as-cream py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <Eyebrow>{pick('Equipo', 'Team')}</Eyebrow>
+          <Divider className="my-5" />
+          <h2 className="font-display font-extrabold text-3xl md:text-4xl leading-tight max-w-3xl">
+            {pick('Las personas con las que vas a hablar', 'The people you will talk to')}
+          </h2>
+          <p className="mt-5 text-as-cream/65 text-lg max-w-2xl">{teamIntro(pick)}</p>
+          <div className="grid md:grid-cols-2 gap-8 mt-12">
+            {teamMembers(pick).map((m) => (
+              <article key={m.id} className="grid sm:grid-cols-[220px_1fr] gap-6 border border-white/10 rounded-2xl overflow-hidden bg-white/[0.03]">
+                <picture>
+                  <source srcSet={`${m.photo}.webp`} type="image/webp" />
+                  <img src={`${m.photo}.jpg`} alt={`${m.name}, ${m.role}`} width="900" height="1125" loading="lazy"
+                    className="w-full h-full object-cover object-top sm:min-h-[300px] max-h-[360px] sm:max-h-none" />
+                </picture>
+                <div className="p-6 sm:pl-0 flex flex-col">
+                  <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-as-lime">{m.area}</p>
+                  <h3 className="font-display font-extrabold text-2xl mt-2">{m.name}</h3>
+                  <p className="text-as-cream/70 text-sm mt-1">{m.role}</p>
+                  <p className="text-as-cream/60 text-sm leading-relaxed mt-4 flex-1">{m.bio}</p>
+                  <p className="text-xs text-as-cream/45 mt-4">{m.topic}</p>
+                  <button
+                    type="button"
+                    onClick={() => setContactWith(m)}
+                    className="mt-4 inline-flex items-center justify-center gap-2 self-start bg-as-lime text-as-black font-bold text-sm px-5 py-2.5 rounded-full hover:brightness-95 transition"
+                  >
+                    <Mail size={16} /> {m.contactLabel}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      {contactWith && <TeamContact member={contactWith} onClose={() => setContactWith(null)} />}
     </div>
   )
 }

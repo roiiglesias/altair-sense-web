@@ -2,6 +2,7 @@
 // descripción, canonical, hreflang, Open Graph, JSON-LD y el texto principal DENTRO del HTML.
 // Así buscadores y rastreadores de IA (que muchas veces no ejecutan JavaScript) ven contenido
 // real en cada idioma. React sustituye ese bloque al arrancar: la experiencia no cambia.
+import { teamMembers, teamAreas, aiBasedTitle, aiBasedText, teamIntro } from '../src/data/team.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { getSectors } from '../src/data/sectors.js'
@@ -140,6 +141,14 @@ function buildPages(lang) {
      ['h2', L('Nuestro compromiso', 'Our commitment')],
      ['p', L('Trabajamos con equipos de retail que están cansados de decidir por intuición. Instalamos, medimos, explicamos el dato y seguimos ahí cuando toca ajustar la estrategia, en cada sector en el que operamos.', "We work with retail teams tired of deciding by gut feeling. We install, measure, explain the data, and stay involved when it's time to adjust strategy, across every sector we work in.")],
      ['ul', [L('Orientados a resultado: no vendemos pantallas, vendemos la decisión que tomas con sus datos.', "Outcome-driven: we don't sell screens, we sell the decision you make with their data."), L('Transparencia de dato: sin cajas negras, qué se mide, cómo y por qué, siempre accesible.', 'Data transparency: no black boxes, what is measured, how and why, always accessible.'), L('Compromiso a largo plazo: acompañamos la instalación, la lectura del dato y la mejora continua.', 'Long-term commitment: we support the install, the data reading and the continuous improvement.')]],
+     ['h2', L('Cómo trabajamos', 'How we work')],
+     ['ul', teamAreas(L).map((a) => `${a.title}: ${a.body}`)],
+     ['h3', aiBasedTitle(L)],
+     ['p', aiBasedText(L)],
+     ['h2', L('Equipo', 'Team')],
+     ['p', teamIntro(L)],
+     ['ul', teamMembers(L).map((m) => `${m.name}, ${m.role} (${m.area}): ${m.bio}`)],
+     ['p', L('Cada persona del equipo tiene su formulario de contacto en esta página.', 'Each team member has a contact form on this page.')],
      ['h2', L('Trayectoria', 'Track record')],
      ['p', L('Nuestro equipo lleva más de dos décadas dedicado a la industria audiovisual profesional, el digital signage y el retail media, siendo pioneros en el diseño y despliegue de proyectos nacionales e internacionales para grandes marcas.', 'Our team has spent more than two decades in the professional AV, digital signage and retail media industry, pioneering the design and roll-out of national and international projects for major brands.')],
      ['p', L('Algunos proyectos desarrollados: Pull&Bear, Lefties, Stradivarius, Zara Home, Carrefour, Desigual, Mercedes-Benz, Mapfre, Ecoalf, Sprinter, Masymas, Ibercaja, DKV Seguros.', 'Some projects delivered: Pull&Bear, Lefties, Stradivarius, Zara Home, Carrefour, Desigual, Mercedes-Benz, Mapfre, Ecoalf, Sprinter, Masymas, Ibercaja, DKV Seguros.')],
@@ -147,7 +156,8 @@ function buildPages(lang) {
      ['ul', [L('TCL · Sony · Nunsys: digital signage y retail tech para proyectos de retail', 'TCL · Sony · Nunsys: digital signage and retail tech for retail projects'), 'G365 · Virtual Atelier: ' + L('AI fashion retail y diseño de experiencia', 'AI fashion retail and experience design'), 'Singular Solving: ' + L('CPS + AI aplicados al plan comercial', 'CPS + AI applied to the commercial plan'), 'AER: ' + L('Asociación Española de Retail', 'Spanish Retail Association'), 'Retail Innovation Council: ' + L('Reino Unido', 'United Kingdom'), L('Universidad San Jorge · Universidad de Navarra: formación y talento en retail e IA', 'Universidad San Jorge · University of Navarra: training and talent in retail and AI'), 'invidis consulting: ' + L('analistas del sector', 'industry analysts')]],
      ['p', L('Roi Iglesias escribe en RetailConnect, su newsletter sobre retail físico, pantallas e IA en tienda.', 'Roi Iglesias writes RetailConnect, his newsletter on physical retail, screens and in-store AI.')],
      ['html', '<p><a href="https://retailconnect.substack.com">RetailConnect</a></p>']],
-    [{ '@context': 'https://schema.org', '@type': 'Person', name: 'Roi Iglesias', url: 'https://www.linkedin.com/in/roiiglesiasvidal/', jobTitle: 'CEO', worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE }, sameAs: ['https://www.linkedin.com/in/roiiglesiasvidal/', 'https://retailconnect.substack.com'] }])
+    [{ '@context': 'https://schema.org', '@type': 'Person', name: 'Roi Iglesias', url: 'https://www.linkedin.com/in/roiiglesiasvidal/', jobTitle: 'CEO', worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE }, sameAs: ['https://www.linkedin.com/in/roiiglesiasvidal/', 'https://retailconnect.substack.com'] },
+     ...teamMembers(L).map((m) => ({ '@context': 'https://schema.org', '@type': 'Person', name: m.name, jobTitle: m.role, image: `${SITE}${m.photo}.jpg`, worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE } }))])
 
   add('/partners', L('Partners', 'Partners'),
     L('Ecosistema de partners tecnológicos de NUVsense en digital signage, retail media y retail tech.', "NUVsense's technology partner ecosystem in digital signage, retail media and retail tech."),
@@ -294,7 +304,7 @@ ${E.serv}
 ${E.sec}
 
 ## Empresa
-- [Nosotros](${SITE}/nosotros): equipo, metodología CRS y alianzas estratégicas
+- [Nosotros](${SITE}/nosotros): equipo (operaciones, comercial y mantenimiento), personas, metodología CRS y alianzas estratégicas
 - [Partners](${SITE}/partners)
 - [RetailConnect](https://retailconnect.substack.com): newsletter de Roi Iglesias sobre retail físico, pantallas e IA en tienda
 - [Contacto](${SITE}/contacto)
