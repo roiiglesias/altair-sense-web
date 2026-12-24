@@ -10,7 +10,8 @@ export const EN_SLUGS = {
   contacto: 'contact',
   noticias: 'news',
   'aviso-legal': 'legal-notice',
-  privacidad: 'privacy'
+  privacidad: 'privacy',
+  seguridad: 'security'
 }
 
 // Slugs en inglés de los artículos de la Knowledge Base (slug en Supabase -> slug en /en/).

@@ -20,6 +20,7 @@ import ServicioDetalle from './pages/ServicioDetalle.jsx'
 import Lumen from './pages/Lumen.jsx'
 import Partners from './pages/Partners.jsx'
 import Legal from './pages/Legal.jsx'
+import Seguridad from './pages/Seguridad.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function resolve(path) {
@@ -35,6 +36,7 @@ function resolve(path) {
   if (clean === '/noticias') return { Page: Noticias }
   if (clean === '/knowledge-base') return { Page: KnowledgeBase }
   if (clean === '/partners') return { Page: Partners }
+  if (clean === '/seguridad') return { Page: Seguridad }
   if (clean === '/aviso-legal') return { Page: Legal, props: { kind: 'aviso-legal' } }
   if (clean === '/privacidad') return { Page: Legal, props: { kind: 'privacidad' } }
   if (clean === '/cookies') return { Page: Legal, props: { kind: 'cookies' } }

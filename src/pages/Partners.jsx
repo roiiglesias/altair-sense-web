@@ -22,10 +22,13 @@ const CORE_PARTNERS = [
 ]
 
 import { partnerNotes, partnerNotesIntro } from '../data/partnerNotes.js'
+import { partnerApproach } from '../data/partnerApproach.js'
+import { Link } from '../lib/router.jsx'
 
 export default function Partners() {
   const { pick, t } = useLang()
   const [partners, setPartners] = useState(null)
+  const approach = partnerApproach(pick)
 
   useEffect(() => {
     let active = true
@@ -119,6 +122,24 @@ export default function Partners() {
               </div>
             ))}
           </dl>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-5 md:px-8 mt-14 pt-14 border-t border-white/10">
+          <Eyebrow>{approach.eyebrow}</Eyebrow>
+          <h2 className="font-display font-extrabold text-3xl md:text-5xl mt-4 max-w-3xl leading-tight">{approach.title}</h2>
+          <p className="mt-5 text-lg text-as-cream/65 max-w-3xl leading-relaxed">{approach.intro}</p>
+          <div className="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-8">
+            {approach.pillars.map(([h, p]) => (
+              <div key={h}>
+                <h3 className="font-display font-extrabold text-xl text-as-lime">{h}</h3>
+                <p className="mt-2 text-sm md:text-base text-as-cream/70 leading-relaxed">{p}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-lg font-display font-extrabold text-as-cream max-w-3xl">{approach.closing}</p>
+          <p className="mt-6 text-sm">
+            <Link to="/seguridad" className="text-as-lime underline underline-offset-4">{pick('Cómo cuidamos la seguridad, la privacidad y la IA', 'How we look after security, privacy and AI')}</Link>
+          </p>
         </div>
       </section>
     </div>

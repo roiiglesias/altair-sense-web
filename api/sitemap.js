@@ -8,7 +8,7 @@ const enPath = (p) => buildUrl(p, 'en')
 
 const STATIC = [
   ['/', '1.0'], ['/soluciones', '0.9'], ['/sectores', '0.9'], ['/servicios', '0.9'], ['/lumen', '0.9'],
-  ['/noticias', '0.7'], ['/knowledge-base', '0.7'], ['/partners', '0.7'], ['/nosotros', '0.7'], ['/contacto', '0.7'],
+  ['/noticias', '0.7'], ['/knowledge-base', '0.7'], ['/partners', '0.7'], ['/seguridad', '0.7'], ['/nosotros', '0.7'], ['/contacto', '0.7'],
   ['/aviso-legal', '0.2'], ['/privacidad', '0.2'], ['/cookies', '0.2']
 ]
 

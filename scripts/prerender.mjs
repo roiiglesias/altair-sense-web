@@ -10,6 +10,8 @@ import { solutionSections } from '../src/data/solutions.js'
 import { serviceLevels } from '../src/data/servicios.js'
 import { serviceDetails, euFramework, FRAMEWORK_NOTE } from '../src/data/serviceDetail.js'
 import { partnerNotes, partnerNotesIntro } from '../src/data/partnerNotes.js'
+import { partnerApproach } from '../src/data/partnerApproach.js'
+import { seguridadPage } from '../src/data/seguridad.js'
 import { lumenIntegrator, lumenShort } from '../src/data/lumenText.js'
 import { legalPage } from '../src/data/legal.js'
 import { markdownToHtml, extractFaq } from '../src/lib/markdown.js'
@@ -168,7 +170,18 @@ function buildPages(lang) {
       ['ul', ['Navori Labs', 'TCL', 'Sony', 'Nunsys', 'LG', 'Philips', 'Hisense', 'Unilumin', 'Hikvision', 'Milesight', 'Flame Analytics']],
       ['p', partnerNotesIntro(L)],
       ['ul', partnerNotes(L).map(([n, t]) => `${n}: ${t}`)],
-      ['html', `<p><a href="${urlPath('/lumen', lang)}">Lumen</a> · <a href="${urlPath('/servicios', lang)}">${L('Servicios técnicos', 'Technical services')}</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]])
+      ['h2', partnerApproach(L).title],
+      ['p', partnerApproach(L).intro],
+      ...partnerApproach(L).pillars.flatMap(([h, p]) => [['h3', h], ['p', p]]),
+      ['p', partnerApproach(L).closing],
+      ['html', `<p><a href="${urlPath('/seguridad', lang)}">${L('Seguridad y confianza', 'Security and trust')}</a> · <a href="${urlPath('/lumen', lang)}">Lumen</a> · <a href="${urlPath('/servicios', lang)}">${L('Servicios técnicos', 'Technical services')}</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]])
+
+  const sg = seguridadPage(L)
+  add('/seguridad', sg.seoTitle, sg.seoDescription, sg.h1,
+    [['p', sg.lead],
+      ...sg.sections.flatMap((s) => [['h2', s.title], ['p', s.lead], ['ul', s.items]]),
+      ['p', sg.closing],
+      ['html', `<p><a href="${urlPath('/privacidad', lang)}">${L('Política de privacidad', 'Privacy policy')}</a> · <a href="${urlPath('/partners', lang)}">Partners</a> · <a href="${urlPath('/lumen', lang)}">Lumen</a> · <a href="${urlPath('/contacto', lang)}">${L('Contacto', 'Contact')}</a></p>`]])
 
   add('/contacto', L('Contacto', 'Contact'),
     L('Habla con NUVsense sobre digital signage, retail media, control de inventario o mantenimiento para tu retail.', 'Talk to NUVsense about digital signage, retail media, inventory control or maintenance for your retail business.'),
@@ -305,7 +318,8 @@ ${E.sec}
 
 ## Empresa
 - [Nosotros](${SITE}/nosotros): equipo (operaciones, comercial y mantenimiento), personas, metodología CRS y alianzas estratégicas
-- [Partners](${SITE}/partners)
+- [Partners](${SITE}/partners): ecosistema homologado y enfoque agnóstico, sin sobredimensionar y pensado para las fases siguientes
+- [Seguridad y confianza](${SITE}/seguridad): RGPD, AI Act, controles de calidad de la IA y seguridad de la información
 - [RetailConnect](https://retailconnect.substack.com): newsletter de Roi Iglesias sobre retail físico, pantallas e IA en tienda
 - [Contacto](${SITE}/contacto)
 
@@ -326,7 +340,8 @@ ${N.sec}
 
 ### Company
 - [About](${SITE}/en/about)
-- [Partners](${SITE}/en/partners)
+- [Partners](${SITE}/en/partners): vetted ecosystem and agnostic approach, no oversizing, built for the phases ahead
+- [Security and trust](${SITE}/en/security): GDPR, AI Act, AI quality and information security controls
 - [RetailConnect](https://retailconnect.substack.com): Roi Iglesias's newsletter on physical retail, screens and in-store AI
 - [Contact](${SITE}/en/contact)
 
