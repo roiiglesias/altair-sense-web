@@ -17,7 +17,7 @@ export const COMPANY = {
 export const LEGAL_UPDATED = { es: '14 de diciembre de 2026', en: '14 December 2026' }
 
 // Versión del texto de consentimiento: se guarda con cada mensaje (prueba del consentimiento)
-export const CONSENT_VERSION = 'priv-v3-2026-12'
+export const CONSENT_VERSION = 'priv-v4-2026-12'
 
 export const LEGAL_SLUGS = ['/aviso-legal', '/privacidad', '/cookies']
 
@@ -152,8 +152,8 @@ export function legalPage(kind, pick) {
                 L('Aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) e interés legítimo en atender y dar seguimiento a las consultas profesionales que nos dirigen (art. 6.1.f).', 'Pre-contractual measures taken at your request (Art. 6(1)(b) GDPR) and legitimate interest in handling and following up on professional enquiries addressed to us (Art. 6(1)(f)).')],
               [L('Priorizar y gestionar adecuadamente las solicitudes recibidas usando los datos de origen y de cualificación que nos envías con el formulario.', 'Prioritise and manage the requests received using the origin and qualification data you send with the form.'),
                 L('Interés legítimo en organizar la atención comercial de forma eficiente (art. 6.1.f RGPD), sin impacto desproporcionado para ti.', 'Legitimate interest in organising sales handling efficiently (Art. 6(1)(f) GDPR), without disproportionate impact on you.')],
-              [L('Enviarte por correo electrónico avisos de nuevas guías y contenidos de Knowledge Base, si te suscribes. Puedes darte de baja en cualquier momento.', 'Send you email alerts about new Knowledge Base guides and content, if you subscribe. You can unsubscribe at any time.'),
-                L('Tu consentimiento (art. 6.1.a RGPD), que prestas al marcar la casilla y suscribirte.', 'Your consent (Art. 6(1)(a) GDPR), given by ticking the box and subscribing.')],
+              [L('Enviarte por correo electrónico avisos de nuevas guías y contenidos de Knowledge Base, si te suscribes. Tu correo se registra como contacto en nuestra herramienta de comunicación (Lumen) y, si pertenece a una empresa con la que ya tenemos relación o a una empresa que pueda ser de nuestro interés profesional, nuestro equipo comercial puede valorar contactarte en relación con nuestros servicios. Puedes darte de baja en cualquier momento.', 'Send you email alerts about new Knowledge Base guides and content, if you subscribe. Your email is recorded as a contact in our communication tool (Lumen) and, if it belongs to a company we already have a relationship with or one that may be of professional interest to us, our sales team may consider contacting you about our services. You can unsubscribe at any time.'),
+                L('Tu consentimiento (art. 6.1.a RGPD), que prestas al marcar la casilla y suscribirte; y, para la valoración comercial de empresas, el interés legítimo (art. 6.1.f).', 'Your consent (Art. 6(1)(a) GDPR), given by ticking the box and subscribing; and, for the commercial assessment of companies, legitimate interest (Art. 6(1)(f)).')],
               [L('Mejorar los contenidos de la web a partir de lo que se busca en ella (datos anónimos).', 'Improve the website content based on what is searched for (anonymous data).'),
                 L('Interés legítimo (art. 6.1.f RGPD); al ser datos anónimos y no almacenarse nada en tu dispositivo, no se trata de datos personales.', 'Legitimate interest (Art. 6(1)(f) GDPR); as the data is anonymous and nothing is stored on your device, it is not personal data.')],
               [L('Seguridad del sitio web y prevención de abusos (por ejemplo, envíos masivos).', 'Website security and abuse prevention (for example, mass submissions).'),
