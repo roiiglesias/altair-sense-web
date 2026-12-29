@@ -17,7 +17,7 @@ export const COMPANY = {
 export const LEGAL_UPDATED = { es: '14 de diciembre de 2026', en: '14 December 2026' }
 
 // Versión del texto de consentimiento: se guarda con cada mensaje (prueba del consentimiento)
-export const CONSENT_VERSION = 'priv-v2-2026-12'
+export const CONSENT_VERSION = 'priv-v3-2026-12'
 
 export const LEGAL_SLUGS = ['/aviso-legal', '/privacidad', '/cookies']
 
@@ -133,6 +133,8 @@ export function legalPage(kind, pick) {
             L('Datos de origen de la visita que se envían junto al formulario: idioma, página desde la que escribes, sitio de referencia y parámetros de campaña (por ejemplo, utm_source) si existen. Estos datos no se guardan en tu dispositivo: solo se adjuntan si envías el formulario.',
               'Visit origin data sent along with the form: language, the page you write from, referring site and campaign parameters (for example, utm_source) if any. This data is not stored on your device: it is only attached if you submit the form.'),
             L('Si nos escribes por correo electrónico (por ejemplo, a info@altairsense.com): tu dirección de correo, tu nombre si figura en el mensaje, el asunto y el texto del mensaje. No guardamos los archivos adjuntos.', 'If you write to us by email (for example, to info@altairsense.com): your email address, your name if it appears in the message, the subject and the text of the message. We do not store attachments.'),
+            L('Si te suscribes a los avisos de Knowledge Base: tu correo electrónico, el idioma y la página desde la que te suscribes.', 'If you subscribe to Knowledge Base alerts: your email address, language and the page you subscribe from.'),
+            L('Si usas el buscador de la web: el texto buscado, el número de resultados y la página que eliges, sin dirección IP, sin identificador y sin guardar nada en tu dispositivo. Descartamos lo que parezca un correo, un teléfono o un enlace. Son datos anónimos que usamos para mejorar los contenidos.', 'If you use the site search: the text searched, the number of results and the page you choose, with no IP address, no identifier and nothing stored on your device. We discard anything that looks like an email, a phone number or a link. This is anonymous data we use to improve our content.'),
             L('Datos técnicos de conexión (como la dirección IP) que registran de forma automática los servidores de alojamiento por motivos de seguridad y funcionamiento. Para limitar los envíos abusivos del formulario guardamos únicamente un código irreversible (hash) derivado de la dirección IP, nunca la dirección en claro.', 'Technical connection data (such as the IP address) automatically logged by the hosting servers for security and operational reasons. To limit abusive form submissions we only store an irreversible code (hash) derived from the IP address, never the address itself.')
           ],
           // Nota de alcance
@@ -150,6 +152,10 @@ export function legalPage(kind, pick) {
                 L('Aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) e interés legítimo en atender y dar seguimiento a las consultas profesionales que nos dirigen (art. 6.1.f).', 'Pre-contractual measures taken at your request (Art. 6(1)(b) GDPR) and legitimate interest in handling and following up on professional enquiries addressed to us (Art. 6(1)(f)).')],
               [L('Priorizar y gestionar adecuadamente las solicitudes recibidas usando los datos de origen y de cualificación que nos envías con el formulario.', 'Prioritise and manage the requests received using the origin and qualification data you send with the form.'),
                 L('Interés legítimo en organizar la atención comercial de forma eficiente (art. 6.1.f RGPD), sin impacto desproporcionado para ti.', 'Legitimate interest in organising sales handling efficiently (Art. 6(1)(f) GDPR), without disproportionate impact on you.')],
+              [L('Enviarte por correo electrónico avisos de nuevas guías y contenidos de Knowledge Base, si te suscribes. Puedes darte de baja en cualquier momento.', 'Send you email alerts about new Knowledge Base guides and content, if you subscribe. You can unsubscribe at any time.'),
+                L('Tu consentimiento (art. 6.1.a RGPD), que prestas al marcar la casilla y suscribirte.', 'Your consent (Art. 6(1)(a) GDPR), given by ticking the box and subscribing.')],
+              [L('Mejorar los contenidos de la web a partir de lo que se busca en ella (datos anónimos).', 'Improve the website content based on what is searched for (anonymous data).'),
+                L('Interés legítimo (art. 6.1.f RGPD); al ser datos anónimos y no almacenarse nada en tu dispositivo, no se trata de datos personales.', 'Legitimate interest (Art. 6(1)(f) GDPR); as the data is anonymous and nothing is stored on your device, it is not personal data.')],
               [L('Seguridad del sitio web y prevención de abusos (por ejemplo, envíos masivos).', 'Website security and abuse prevention (for example, mass submissions).'),
                 L('Interés legítimo (art. 6.1.f RGPD).', 'Legitimate interest (Art. 6(1)(f) GDPR).')],
               [L('Cumplimiento de obligaciones legales y atención de posibles reclamaciones.', 'Compliance with legal obligations and handling of possible claims.'),
@@ -167,6 +173,8 @@ export function legalPage(kind, pick) {
           ul: [
             L('Consultas sin relación posterior (mensajes del formulario y correos): hasta 12 meses desde la última comunicación con nosotros, salvo que solicites antes su supresión.', 'Enquiries with no follow-up relationship (form messages and emails): up to 12 months from our last communication, unless you request deletion sooner.'),
             L('Si se inicia una relación comercial o contractual: durante su vigencia y, después, bloqueados durante los plazos de prescripción legales aplicables (por ejemplo, mercantiles y fiscales).', 'If a commercial or contractual relationship starts: for its duration and, afterwards, blocked for the applicable legal limitation periods (for example, commercial and tax).'),
+            L('Suscripción a los avisos de Knowledge Base: hasta que te des de baja o retires tu consentimiento.', 'Knowledge Base alert subscription: until you unsubscribe or withdraw your consent.'),
+            L('Búsquedas anónimas del buscador: hasta 24 meses.', 'Anonymous site searches: up to 24 months.'),
             L('Datos técnicos de conexión: el tiempo que establezca cada proveedor de alojamiento para sus registros de seguridad.', 'Technical connection data: the period set by each hosting provider for its security logs.')
           ],
           p2: [L('Transcurridos esos plazos, los datos se suprimen o se anonimizan.', 'Once these periods have elapsed, the data is deleted or anonymised.')]

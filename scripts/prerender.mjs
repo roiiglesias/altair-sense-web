@@ -37,6 +37,7 @@ async function fetchRows(table, fields) {
 }
 const news = await fetchRows('news_posts', 'slug,title_es,title_en,excerpt_es,excerpt_en,body_es,body_en,published_at,cover_image_url&order=published_at.desc.nullslast')
 const kb = await fetchRows('kb_articles', 'slug,title_es,title_en,summary_es,summary_en,body_es,body_en,category,author,published_at,created_at,cover_image_url,cover_alt_es,cover_alt_en&order=published_at.desc.nullslast')
+const downloads = await fetchRows('downloads', 'title_es,title_en,description_es,description_en,file_url,category,sort_order&order=sort_order.asc')
 const authorLd = (name) => (name && name !== 'Equipo NUVsense' ? { '@type': 'Person', name, worksFor: { '@type': 'Organization', name: 'NUVsense', url: SITE } } : { '@type': 'Organization', name: 'NUVsense', url: SITE })
 const fmtDate = (d, lang, long = true) => (d ? new Date(d).toLocaleDateString(lang === 'en' ? 'en-GB' : 'es-ES', { day: long ? 'numeric' : '2-digit', month: long ? 'long' : 'short', year: 'numeric' }) : '')
 const byline = (d, name, lang) => {
@@ -210,9 +211,18 @@ function buildPages(lang) {
     return `<aside><h2>${L('Sigue leyendo', 'Keep reading')}</h2><ul>${others.map((o) => `<li><a href="${urlPath('/knowledge-base/' + o.slug, lang)}">${esc(T(o, 'title'))}</a>: ${esc(T(o, 'summary') || '')}</li>`).join('')}</ul><p>${L('¿Quieres ver cómo se aplica en tu tienda?', 'Want to see how this applies to your store?')} <a href="${urlPath('/contacto', lang)}">${L('Solicita un diagnóstico de tienda', 'Request a store diagnostic')}</a></p></aside>`
   }
   const kbHref = (a) => urlPath(`/knowledge-base/${a.slug}`, lang)
-  add('/knowledge-base', 'Knowledge Base', L('Guías, casos de éxito y descargables de NUVsense sobre digital signage, retail media y retail tech.', 'NUVsense guides, case studies and downloads on digital signage, retail media and retail tech.'), 'Knowledge Base',
-    [['html', kb.map((a) => `<article><h2><a href="${kbHref(a)}">${esc(T(a, 'title'))}</a></h2>${byline(a.published_at || a.created_at, a.author, lang)}${a.cover_image_url ? `<img src="${esc(a.cover_image_url)}" alt="${esc(T(a, 'cover_alt') || '')}" width="1600" height="900">` : ''}<p>${esc(T(a, 'summary') || '')}</p></article>`).join('\n')]],
-    [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: kb.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + kbHref(a), name: T(a, 'title') })) }])
+  const isCase = (a) => a.category === 'caso-exito'
+  const plainKb = kb.filter((a) => !isCase(a))
+  const caseKb = kb.filter(isCase)
+  const kbCards = (list) => list.map((a) => `<article><h2><a href="${kbHref(a)}">${esc(T(a, 'title'))}</a></h2>${byline(a.published_at || a.created_at, a.author, lang)}${a.cover_image_url ? `<img src="${esc(a.cover_image_url)}" alt="${esc(T(a, 'cover_alt') || '')}" width="1600" height="900">` : ''}<p>${esc(T(a, 'summary') || '')}</p></article>`).join('\n')
+  const kbTabs = `<p><a href="${urlPath('/knowledge-base', lang)}">${L('Artículos', 'Articles')}</a> · <a href="${urlPath('/knowledge-base/casos-de-exito', lang)}">${L('Casos de éxito', 'Case studies')}</a> · <a href="${urlPath('/knowledge-base/descargables', lang)}">${L('Descargables', 'Downloads')}</a></p>`
+  const itemList = (list) => [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + kbHref(a), name: T(a, 'title') })) }]
+  add('/knowledge-base', 'Knowledge Base', L('Guías y artículos técnicos de NUVsense sobre digital signage, retail media y retail tech.', 'NUVsense technical guides and articles on digital signage, retail media and retail tech.'), 'Knowledge Base',
+    [['html', kbTabs], ['html', kbCards(plainKb)]], itemList(plainKb))
+  add('/knowledge-base/casos-de-exito', L('Casos de éxito', 'Case studies'), L('Casos de éxito de NUVsense en digital signage y retail tech: proyectos, enfoque y resultados.', 'NUVsense case studies in digital signage and retail tech: projects, approach and results.'), L('Casos de éxito', 'Case studies'),
+    [['html', kbTabs], ['html', caseKb.length ? kbCards(caseKb) : `<p>${L('Estamos preparando los primeros casos de éxito publicables.', 'We are preparing our first publishable case studies.')}</p>`]], caseKb.length ? itemList(caseKb) : [])
+  add('/knowledge-base/descargables', L('Descargables', 'Downloads'), L('Material descargable de NUVsense: checklists, guías y documentación sobre digital signage, retail media y retail tech.', 'NUVsense downloadable material: checklists, guides and documentation on digital signage, retail media and retail tech.'), L('Descargables', 'Downloads'),
+    [['html', kbTabs], ['html', downloads.length ? `<ul>${downloads.map((d) => `<li><a href="${esc(d.file_url)}">${esc(T(d, 'title'))}</a>${T(d, 'description') ? ': ' + esc(T(d, 'description')) : ''}</li>`).join('')}</ul>` : `<p>${L('Próximamente publicaremos material descargable.', 'We will soon publish downloadable material.')}</p>`]])
 
   news.forEach((n) => add(`/noticias/${n.slug}`, T(n, 'title'), T(n, 'excerpt') || T(n, 'title'), T(n, 'title'), [['html', byline(n.published_at, null, lang)], ['html', markdownToHtml(T(n, 'body') || '')]],
     [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: T(n, 'title'), inLanguage: lang, datePublished: n.published_at, dateModified: n.published_at, description: T(n, 'excerpt'), author: authorLd(null), publisher: { '@type': 'Organization', name: 'NUVsense' }, ...(n.cover_image_url ? { image: absImg(n.cover_image_url) } : {}) }],

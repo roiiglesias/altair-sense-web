@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx'
 import CtaStrip from './components/CtaStrip.jsx'
 import QuickContact from './components/QuickContact.jsx'
 import SearchDialog from './components/SearchDialog.jsx'
+import SubscribeDialog from './components/SubscribeDialog.jsx'
 
 import Home from './pages/Home.jsx'
 import Soluciones from './pages/Soluciones.jsx'
@@ -35,7 +36,9 @@ function resolve(path) {
   if (clean === '/nosotros') return { Page: AcercaDe }
   if (clean === '/contacto') return { Page: Contacto }
   if (clean === '/noticias') return { Page: Noticias }
-  if (clean === '/knowledge-base') return { Page: KnowledgeBase }
+  if (clean === '/knowledge-base') return { Page: KnowledgeBase, props: { tab: 'articulos' } }
+  if (clean === '/knowledge-base/casos-de-exito') return { Page: KnowledgeBase, props: { tab: 'casos' } }
+  if (clean === '/knowledge-base/descargables') return { Page: KnowledgeBase, props: { tab: 'descargables' } }
   if (clean === '/partners') return { Page: Partners }
   if (clean === '/seguridad') return { Page: Seguridad }
   if (clean === '/aviso-legal') return { Page: Legal, props: { kind: 'aviso-legal' } }
@@ -71,6 +74,7 @@ function Shell() {
       <Footer />
       <QuickContact />
       <SearchDialog />
+      <SubscribeDialog />
     </div>
   )
 }

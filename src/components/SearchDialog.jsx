@@ -7,6 +7,17 @@ import { SEARCH_EVENT, buildStaticIndex, articlesToIndex, searchIndex } from '..
 
 // Buscador interno. Se abre con la lupa del menú, con «/» o con Ctrl/Cmd+K.
 // Las páginas fijas se indexan al abrir; las guías y noticias publicadas se piden una sola vez.
+// Registro anónimo de lo que se busca (sin IP, sin identificador, sin cookies ni almacenamiento en el
+// dispositivo) para saber qué contenido falta o cuesta encontrar. Se descarta cualquier texto que parezca
+// un dato personal (correo, teléfono o cifras largas).
+function logSearch(query, results, clicked, lang) {
+  const text = String(query || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80)
+  if (!supabase || text.length < 2 || /@|https?:|www\./.test(text) || (text.match(/\d/g) || []).length >= 5) return
+  supabase.from('search_queries')
+    .insert({ query: text, results_count: results, clicked_to: clicked ? String(clicked).slice(0, 200) : null, locale: lang === 'en' ? 'en' : 'es' })
+    .then(({ error }) => { if (error) console.warn('search log', error.message) })
+}
+
 export default function SearchDialog() {
   const { pick, lang } = useLang()
   const { path, navigate } = useRouter()
@@ -16,8 +27,15 @@ export default function SearchDialog() {
   const [remote, setRemote] = useState(null) // { kb: [], news: [] }
   const inputRef = useRef(null)
   const listRef = useRef(null)
+  const logged = useRef(false)
+  const qRef = useRef('')
+  const countRef = useRef(0)
 
-  const close = useCallback(() => { setOpen(false); setQ(''); setCursor(0) }, [])
+  // Una consulta por apertura del buscador: al elegir un resultado o, si no elige ninguno, al cerrarlo.
+  const close = useCallback(() => {
+    if (!logged.current && qRef.current.trim()) { logged.current = true; logSearch(qRef.current, countRef.current, null, lang) }
+    setOpen(false); setQ(''); setCursor(0)
+  }, [lang])
 
   useEffect(() => {
     const onOpen = () => setOpen(true)
@@ -36,6 +54,7 @@ export default function SearchDialog() {
 
   useEffect(() => {
     if (!open) return
+    logged.current = false
     setTimeout(() => inputRef.current?.focus(), 30)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -61,6 +80,8 @@ export default function SearchDialog() {
   }, [open, remote, lang, pick])
 
   const results = useMemo(() => searchIndex(index, q), [index, q])
+  qRef.current = q
+  countRef.current = results.length
   useEffect(() => { setCursor(0) }, [q])
 
   const suggestions = useMemo(() => {
@@ -68,7 +89,10 @@ export default function SearchDialog() {
     return index.filter((e) => keep.includes(e.to) && e.type === pick('Página', 'Page'))
   }, [index, pick])
 
-  const go = (e) => { close(); navigate(e.to) }
+  const go = (e) => {
+    if (q.trim() && !logged.current) { logged.current = true; logSearch(q, results.length, e.to, lang) }
+    close(); navigate(e.to)
+  }
 
   const onKeyDown = (e) => {
     const list = q.trim() ? results : suggestions

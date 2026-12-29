@@ -111,3 +111,33 @@ create policy "public read published partners" on partners
 
 -- Bucket de storage para los logos de partners (crear desde el panel Storage,
 -- marcarlo como público, nombre sugerido: "partners").
+
+
+-- 29 dic 2026 · Búsquedas anónimas del buscador interno y suscriptores de Knowledge Base ------------------
+create table if not exists search_queries (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  query text not null check (char_length(query) between 2 and 80),
+  results_count int not null default 0 check (results_count >= 0),
+  clicked_to text check (clicked_to is null or char_length(clicked_to) <= 200),
+  locale text not null default 'es' check (locale in ('es','en'))
+);
+alter table search_queries enable row level security;
+create policy "public insert search" on search_queries
+  for insert to anon with check (char_length(query) between 2 and 80);
+create index if not exists search_queries_created_idx on search_queries (created_at desc);
+
+create table if not exists kb_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  email text not null check (char_length(email) <= 254 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  locale text not null default 'es' check (locale in ('es','en')),
+  interests text[] not null default array['knowledge-base'],
+  consent_version text not null,
+  source text,
+  status text not null default 'activo' check (status in ('activo','baja'))
+);
+alter table kb_subscribers enable row level security;
+create policy "public insert subscriber" on kb_subscribers
+  for insert to anon with check (consent_version is not null and status = 'activo');
+create unique index if not exists kb_subscribers_email_uq on kb_subscribers (lower(email));

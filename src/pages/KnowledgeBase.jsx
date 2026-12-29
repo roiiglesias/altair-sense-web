@@ -7,13 +7,13 @@ import { EmptyState } from './Noticias.jsx'
 import Seo from '../components/Seo.jsx'
 import Cover from '../components/Cover.jsx'
 import { readingMinutes } from '../lib/markdown.js'
-import { ArrowRight, BookOpen, Clock, FileDown, Loader2, Trophy } from 'lucide-react'
+import { ArrowRight, BookOpen, Bell, Clock, FileDown, Loader2, Trophy } from 'lucide-react'
+import { openSubscribe } from '../lib/links.js'
 
 const CASE_STUDY_CATEGORY = 'caso-exito'
 
-export default function KnowledgeBase() {
+export default function KnowledgeBase({ tab = 'articulos' }) {
   const { pick, t, lang } = useLang()
-  const [tab, setTab] = useState('articulos') // articulos | casos | descargables
   const [articles, setArticles] = useState(null)
   const [downloads, setDownloads] = useState(null)
 
@@ -37,43 +37,51 @@ export default function KnowledgeBase() {
   const plainArticles = articles?.filter((a) => a.category !== CASE_STUDY_CATEGORY) ?? null
   const caseStudies = articles?.filter((a) => a.category === CASE_STUDY_CATEGORY) ?? null
 
+  const INFO = {
+    articulos: {
+      path: '/knowledge-base', seoTitle: t.nav.kb,
+      h1: pick('Documentación y recursos', 'Documentation & resources'),
+      lead: pick('Guías y artículos técnicos sobre digital signage, retail media, CMS, inventario y mantenimiento.', 'Technical guides and articles on digital signage, retail media, CMS, inventory and maintenance.'),
+      description: pick('Guías y artículos técnicos de NUVsense sobre digital signage, CMS, control de inventario y mantenimiento predictivo, preventivo y correctivo.', 'NUVsense technical guides and articles on digital signage, CMS, inventory control and predictive, preventive and corrective maintenance.')
+    },
+    casos: {
+      path: '/knowledge-base/casos-de-exito', seoTitle: pick('Casos de éxito', 'Case studies'),
+      h1: pick('Casos de éxito', 'Case studies'),
+      lead: pick('Proyectos reales de digital signage y retail tech: qué se hizo, cómo y con qué resultados.', 'Real digital signage and retail tech projects: what was done, how and with what results.'),
+      description: pick('Casos de éxito de NUVsense en digital signage y retail tech: proyectos, enfoque y resultados.', 'NUVsense case studies in digital signage and retail tech: projects, approach and results.')
+    },
+    descargables: {
+      path: '/knowledge-base/descargables', seoTitle: pick('Descargables', 'Downloads'),
+      h1: pick('Descargables', 'Downloads'),
+      lead: pick('Checklists, guías y material de consulta para descargar.', 'Checklists, guides and reference material to download.'),
+      description: pick('Material descargable de NUVsense: checklists, guías y documentación sobre digital signage, retail media y retail tech.', 'NUVsense downloadable material: checklists, guides and documentation on digital signage, retail media and retail tech.')
+    }
+  }
+  const tabInfo = INFO[tab] || INFO.articulos
+
   return (
     <div>
-      <Seo
-        title={t.nav.kb}
-        description={pick(
-          'Documentación técnica, casos de éxito y descargables sobre digital signage, CMS, control de inventario y mantenimiento predictivo, preventivo y correctivo.',
-          'Technical documentation, case studies and downloads on digital signage, CMS, inventory control and predictive, preventive and corrective maintenance.'
-        )}
-        path="/knowledge-base"
-      />
+      <Seo title={tabInfo.seoTitle} description={tabInfo.description} path={tabInfo.path} />
       <section className="bg-as-black text-as-cream py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <Eyebrow>{t.nav.kb}</Eyebrow>
-          <h1 className="font-display font-extrabold text-4xl md:text-6xl mt-4 max-w-3xl">
-            {pick('Documentación y recursos', 'Documentation & resources')}
-          </h1>
-          <p className="mt-6 text-lg text-as-cream/65 max-w-2xl leading-relaxed">
-            {pick(
-              'Artículos técnicos, casos de éxito, guías de instalación y material descargable.',
-              'Technical articles, case studies, installation guides and downloadable material.'
-            )}
-          </p>
+          <h1 className="font-display font-extrabold text-4xl md:text-6xl mt-4 max-w-3xl">{tabInfo.h1}</h1>
+          <p className="mt-6 text-lg text-as-cream/65 max-w-2xl leading-relaxed">{tabInfo.lead}</p>
+          <button
+            onClick={openSubscribe}
+            className="mt-8 inline-flex items-center gap-2 bg-as-lime text-as-black text-sm font-bold px-5 py-3 rounded-full hover:brightness-95 transition"
+          >
+            <Bell size={16} /> {pick('Suscríbete a las novedades', 'Subscribe to updates')}
+          </button>
         </div>
       </section>
 
       <section className="bg-as-cream py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="flex gap-2 mb-12 border-b border-as-stone">
-            <TabButton active={tab === 'articulos'} onClick={() => setTab('articulos')}>
-              {pick('Artículos', 'Articles')}
-            </TabButton>
-            <TabButton active={tab === 'casos'} onClick={() => setTab('casos')}>
-              {pick('Casos de éxito', 'Case studies')}
-            </TabButton>
-            <TabButton active={tab === 'descargables'} onClick={() => setTab('descargables')}>
-              {pick('Descargables', 'Downloads')}
-            </TabButton>
+            <TabLink to="/knowledge-base" active={tab === 'articulos'}>{pick('Artículos', 'Articles')}</TabLink>
+            <TabLink to="/knowledge-base/casos-de-exito" active={tab === 'casos'}>{pick('Casos de éxito', 'Case studies')}</TabLink>
+            <TabLink to="/knowledge-base/descargables" active={tab === 'descargables'}>{pick('Descargables', 'Downloads')}</TabLink>
           </div>
 
           {tab === 'articulos' && (
@@ -197,16 +205,17 @@ function ArticleCard({ a, featured = false, caseStudy = false }) {
   )
 }
 
-function TabButton({ active, onClick, children }) {
+function TabLink({ to, active, children }) {
   return (
-    <button
-      onClick={onClick}
+    <Link
+      to={to}
+      aria-current={active ? 'page' : undefined}
       className={`px-1 pb-4 -mb-px border-b-2 font-bold text-sm transition-colors ${
         active ? 'border-as-moss text-as-black' : 'border-transparent text-as-black/45 hover:text-as-black/70'
       }`}
     >
       {children}
-    </button>
+    </Link>
   )
 }
 

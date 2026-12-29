@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLang } from '../i18n/LanguageContext.jsx'
+import { openSubscribe } from '../lib/links.js'
 import { Link, buildUrl } from '../lib/router.jsx'
 import { supabase } from '../lib/supabaseClient.js'
 import Seo, { SITE_URL } from '../components/Seo.jsx'
@@ -129,6 +130,10 @@ export default function KBArticulo({ slug }) {
 
       <div className="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16">
         <div className="md-body" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="mt-12 rounded-2xl bg-as-black text-as-cream p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <p className="text-sm md:text-base">{pick('¿Te ha servido? Te avisamos cuando publiquemos nuevas guías.', 'Was this useful? We will let you know when we publish new guides.')}</p>
+          <button onClick={openSubscribe} className="shrink-0 bg-as-lime text-as-black text-sm font-bold px-5 py-2.5 rounded-full">{pick('Suscribirme', 'Subscribe')}</button>
+        </div>
         {related.length > 0 && (
           <aside className="mt-14 pt-8 border-t border-as-stone">
             <h2 className="font-display font-extrabold text-xl mb-5">{pick('Sigue leyendo', 'Keep reading')}</h2>

@@ -39,6 +39,8 @@ export function buildStaticIndex(pick) {
     ['/contacto', pick('Contacto', 'Contact'), pick('Hablemos de tu proyecto', "Let's talk about your project"), 'telefono email llamar presupuesto'],
     ['/noticias', pick('Noticias', 'News'), pick('Novedades de RetailConnect y NUVsense', 'RetailConnect and NUVsense updates')],
     ['/knowledge-base', 'Knowledge Base', pick('Guías, casos de éxito y descargables', 'Guides, case studies and downloads')],
+    ['/knowledge-base/casos-de-exito', pick('Casos de éxito', 'Case studies'), pick('Proyectos reales y resultados', 'Real projects and results'), 'knowledge base'],
+    ['/knowledge-base/descargables', pick('Descargables', 'Downloads'), pick('Checklists y material para descargar', 'Checklists and material to download'), 'knowledge base pdf'],
     ['/privacidad', pick('Política de privacidad', 'Privacy policy'), '', 'rgpd datos personales'],
     ['/cookies', pick('Política de cookies', 'Cookie policy'), ''],
     ['/aviso-legal', pick('Aviso legal', 'Legal notice'), '']
