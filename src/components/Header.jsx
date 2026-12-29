@@ -1,19 +1,34 @@
 import { useState, useEffect, useRef } from 'react'
-import { Menu, X, Globe, ChevronDown, ExternalLink, Wrench } from 'lucide-react'
+import { Menu, X, Globe, ChevronDown, ExternalLink, Wrench, Search, Newspaper, BookOpen, Users, Handshake, ShieldCheck, MessageCircle } from 'lucide-react'
 import { Link, useRouter } from '../lib/router.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { getSectors } from '../data/sectors.js'
 import { solutionSections } from '../data/solutions.js'
 import Logo from './Logo.jsx'
 import { LUMEN_URL, openQuickContact } from '../lib/links.js'
+import { openSearch } from '../lib/search.js'
 
-const simpleLinks = [
-  { to: '/noticias', key: 'news' },
-  { to: '/knowledge-base', key: 'kb' },
-  { to: '/partners', key: 'partners' },
-  { to: '/lumen', key: 'lumen' },
-  { to: '/nosotros', key: 'about' }
+// Estructura del menú: 5 entradas (Soluciones, Sectores, Lumen, Recursos, Empresa).
+// Soluciones y Sectores son paneles con columnas; Recursos y Empresa, listas cortas.
+const TECH_IDS = ['digital-signage', 'cms', 'retail-tech', 'retail-media', 'retail-analytics']
+const SERVICE_IDS = ['instalacion', 'mantenimiento', 'gestion-contenidos']
+
+const SECTOR_GROUPS = (pick) => [
+  { title: pick('Retail', 'Retail'), slugs: ['fashion-retail', 'supermercados', 'sports-apparel'] },
+  { title: pick('Salud', 'Health'), slugs: ['farmacias', 'clinicas', 'hospitales'] },
+  { title: pick('Servicios y experiencias', 'Services and experiences'), slugs: ['hoteles', 'restauracion', 'viajes', 'inmobiliarias', 'automocion', 'comunicacion-corporativa'] }
 ]
+
+const SOLUTION_HINT = (pick) => ({
+  'digital-signage': pick('Pantallas para escaparate, tienda y LED', 'Screens for shopfront, store and LED'),
+  cms: pick('Crear, programar y publicar contenido', 'Create, schedule and publish content'),
+  'retail-tech': pick('Tecnología conectada para la tienda', 'Connected technology for the store'),
+  'retail-media': pick('Campañas y medición en el punto de venta', 'In-store campaigns and measurement'),
+  'retail-analytics': pick('Datos de visitas, afluencia y rendimiento', 'Footfall and performance data'),
+  instalacion: pick('Despliegue y puesta en marcha', 'Deployment and commissioning'),
+  mantenimiento: pick('Correctivo, preventivo y predictivo', 'Corrective, preventive and predictive'),
+  'gestion-contenidos': pick('Operamos tus campañas y contenidos', 'We run your campaigns and content')
+})
 
 export default function Header() {
   const { path } = useRouter()
@@ -24,6 +39,21 @@ export default function Header() {
 
   const sectors = getSectors(pick)
   const solutions = solutionSections(pick)
+  const hint = SOLUTION_HINT(pick)
+  const byId = Object.fromEntries(solutions.map((s) => [s.id, s]))
+  const bySlug = Object.fromEntries(sectors.map((s) => [s.slug, s]))
+  const groups = SECTOR_GROUPS(pick)
+
+  const resources = [
+    { to: '/noticias', icon: Newspaper, title: t.nav.news, hint: pick('Novedades y RetailConnect', 'Updates and RetailConnect') },
+    { to: '/knowledge-base', icon: BookOpen, title: t.nav.kb, hint: pick('Guías, casos de éxito y descargables', 'Guides, case studies and downloads') }
+  ]
+  const company = [
+    { to: '/nosotros', icon: Users, title: t.nav.about, hint: pick('Quiénes somos y cómo trabajamos', 'Who we are and how we work') },
+    { to: '/partners', icon: Handshake, title: t.nav.partners, hint: pick('Ecosistema homologado y agnóstico', 'Vetted, agnostic ecosystem') },
+    { to: '/seguridad', icon: ShieldCheck, title: pick('Seguridad y confianza', 'Security and trust'), hint: pick('RGPD, AI Act y seguridad de la información', 'GDPR, AI Act and information security') },
+    { to: '/contacto', icon: MessageCircle, title: t.nav.contact, hint: pick('Hablemos de tu proyecto', "Let's talk about your project") }
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -33,8 +63,13 @@ export default function Header() {
 
   useEffect(() => { setOpen(false); setMobileSection(null) }, [path])
 
-  const solutionsActive = path === '/soluciones'
-  const sectorsActive = path === '/sectores' || path.startsWith('/sectores/')
+  const active = {
+    solutions: path === '/soluciones' || path === '/servicios' || path.startsWith('/servicios/'),
+    sectors: path === '/sectores' || path.startsWith('/sectores/'),
+    lumen: path === '/lumen',
+    resources: path.startsWith('/noticias') || path.startsWith('/knowledge-base'),
+    company: ['/nosotros', '/partners', '/seguridad', '/contacto'].includes(path)
+  }
 
   return (
     <header
@@ -47,34 +82,70 @@ export default function Header() {
           <Logo variant="onDark" size="sm" />
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-8 2xl:gap-10 ml-4 2xl:ml-8">
-          <NavDropdown label={t.nav.solutions} active={solutionsActive} viewAllTo="/soluciones" viewAllLabel={pick('Ver todas las soluciones', 'View all solutions')}>
-            {solutions.map((s) => (
-              <DropdownItem key={s.id} to={`/soluciones#${s.id}`} icon={s.icon} title={s.navLabel} />
-            ))}
-            <DropdownItem to="/servicios" icon={Wrench} title={pick('Líneas y niveles de servicio', 'Service lines and levels')} />
-          </NavDropdown>
+        <nav className="hidden xl:flex items-center gap-8 2xl:gap-10 ml-4 2xl:ml-8" aria-label={pick('Principal', 'Main')}>
+          <NavMenu label={t.nav.solutions} active={active.solutions} width="w-[40rem]" align="left">
+            <div className="grid grid-cols-2 gap-x-2 p-3">
+              <div>
+                <ColTitle>{pick('Tecnología', 'Technology')}</ColTitle>
+                {TECH_IDS.map((id) => byId[id] && (
+                  <MenuItem key={id} to={`/soluciones#${id}`} icon={byId[id].icon} title={byId[id].navLabel} hint={hint[id]} />
+                ))}
+              </div>
+              <div>
+                <ColTitle>{pick('Servicios', 'Services')}</ColTitle>
+                {SERVICE_IDS.map((id) => byId[id] && (
+                  <MenuItem key={id} to={`/soluciones#${id}`} icon={byId[id].icon} title={byId[id].navLabel} hint={hint[id]} />
+                ))}
+                <MenuItem to="/servicios" icon={Wrench} title={pick('Líneas y niveles de servicio', 'Service lines and levels')} hint={pick('Soporte, inventario, conectividad…', 'Support, inventory, connectivity…')} />
+              </div>
+            </div>
+            <PanelFooter to="/soluciones">{pick('Ver todas las soluciones', 'View all solutions')}</PanelFooter>
+          </NavMenu>
 
-          <NavDropdown label={t.nav.sectors} active={sectorsActive} viewAllTo="/sectores" viewAllLabel={pick('Ver todos los sectores', 'View all sectors')}>
-            {sectors.map((s) => (
-              <DropdownItem key={s.slug} to={`/sectores/${s.slug}`} icon={s.icon} title={s.title} />
-            ))}
-          </NavDropdown>
+          <NavMenu label={t.nav.sectors} active={active.sectors} width="w-[46rem]" align="left">
+            <div className="grid grid-cols-3 gap-x-2 p-3">
+              {groups.map((g) => (
+                <div key={g.title}>
+                  <ColTitle>{g.title}</ColTitle>
+                  {g.slugs.map((slug) => bySlug[slug] && (
+                    <MenuItem key={slug} to={`/sectores/${slug}`} icon={bySlug[slug].icon} title={bySlug[slug].title} compact />
+                  ))}
+                </div>
+              ))}
+            </div>
+            <PanelFooter to="/sectores">{pick('Ver todos los sectores', 'View all sectors')}</PanelFooter>
+          </NavMenu>
 
-          {simpleLinks.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className={`text-sm font-medium whitespace-nowrap transition-colors ${
-                path === l.to ? 'text-as-lime' : 'text-as-cream/80 hover:text-as-cream'
-              }`}
-            >
-              {t.nav[l.key]}
-            </Link>
-          ))}
+          <Link
+            to="/lumen"
+            className={`text-sm font-medium whitespace-nowrap transition-colors ${active.lumen ? 'text-as-lime' : 'text-as-cream/80 hover:text-as-cream'}`}
+          >
+            {t.nav.lumen}
+          </Link>
+
+          <NavMenu label={pick('Recursos', 'Resources')} active={active.resources} width="w-80" align="left">
+            <div className="p-2">
+              {resources.map((r) => <MenuItem key={r.to} {...r} />)}
+            </div>
+          </NavMenu>
+
+          <NavMenu label={pick('Empresa', 'Company')} active={active.company} width="w-80" align="left">
+            <div className="p-2">
+              {company.map((r) => <MenuItem key={r.to} {...r} />)}
+            </div>
+          </NavMenu>
         </nav>
 
-        <div className="hidden xl:flex items-center gap-5 shrink-0">
+        <div className="hidden xl:flex items-center gap-4 shrink-0">
+          <button
+            onClick={openSearch}
+            className="flex items-center gap-2 text-as-cream/70 hover:text-as-lime transition-colors rounded-full border border-white/10 hover:border-as-lime/50 pl-3 pr-2.5 py-1.5"
+            aria-label={pick('Buscar en la web', 'Search the site')}
+          >
+            <Search size={15} />
+            <span className="hidden 2xl:inline text-xs">{pick('Buscar', 'Search')}</span>
+            <kbd className="hidden 2xl:inline text-[10px] font-sans text-as-cream/40 border border-white/15 rounded px-1">/</kbd>
+          </button>
           <button
             onClick={toggleLang}
             className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-as-cream/70 hover:text-as-lime transition-colors"
@@ -100,6 +171,13 @@ export default function Header() {
         </div>
 
         <div className="xl:hidden flex items-center gap-3">
+          <button
+            onClick={openSearch}
+            className="text-as-cream/85 hover:text-as-lime"
+            aria-label={pick('Buscar en la web', 'Search the site')}
+          >
+            <Search size={22} />
+          </button>
           <a
             href={LUMEN_URL}
             target="_blank"
@@ -108,19 +186,26 @@ export default function Header() {
           >
             Lumen <ExternalLink size={12} />
           </a>
-        <button
-          className="text-as-cream"
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Menú"
-        >
-          {open ? <X size={26} /> : <Menu size={26} />}
-        </button>
+          <button
+            className="text-as-cream"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={pick('Menú', 'Menu')}
+            aria-expanded={open}
+          >
+            {open ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
       </div>
 
       {open && (
-        <div className="xl:hidden bg-as-black border-t border-white/10 px-5 pb-6 pt-2 max-h-[calc(100vh-72px)] overflow-y-auto">
-          <nav className="flex flex-col">
+        <div className="xl:hidden bg-as-black border-t border-white/10 px-5 pb-6 pt-3 max-h-[calc(100vh-72px)] overflow-y-auto">
+          <button
+            onClick={() => { setOpen(false); openSearch() }}
+            className="w-full flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-as-cream/60 mb-1"
+          >
+            <Search size={16} className="text-as-lime" /> {pick('Buscar soluciones, sectores, guías…', 'Search solutions, sectors, guides…')}
+          </button>
+          <nav className="flex flex-col" aria-label={pick('Principal', 'Main')}>
             <MobileAccordion
               label={t.nav.solutions}
               openState={mobileSection === 'solutions'}
@@ -128,12 +213,11 @@ export default function Header() {
               viewAllTo="/soluciones"
               viewAllLabel={pick('Ver todas', 'View all')}
             >
-              {solutions.map((s) => (
-                <Link key={s.id} to={`/soluciones#${s.id}`} className="block py-2 text-sm text-as-cream/75">
-                  {s.navLabel}
-                </Link>
-              ))}
-              <Link to="/servicios" className="block py-2 text-sm text-as-cream/75">{pick('Líneas y niveles de servicio', 'Service lines and levels')}</Link>
+              <MobileSub>{pick('Tecnología', 'Technology')}</MobileSub>
+              {TECH_IDS.map((id) => byId[id] && <MobileLink key={id} to={`/soluciones#${id}`}>{byId[id].navLabel}</MobileLink>)}
+              <MobileSub>{pick('Servicios', 'Services')}</MobileSub>
+              {SERVICE_IDS.map((id) => byId[id] && <MobileLink key={id} to={`/soluciones#${id}`}>{byId[id].navLabel}</MobileLink>)}
+              <MobileLink to="/servicios">{pick('Líneas y niveles de servicio', 'Service lines and levels')}</MobileLink>
             </MobileAccordion>
 
             <MobileAccordion
@@ -143,24 +227,33 @@ export default function Header() {
               viewAllTo="/sectores"
               viewAllLabel={pick('Ver todos', 'View all')}
             >
-              {sectors.map((s) => (
-                <Link key={s.slug} to={`/sectores/${s.slug}`} className="block py-2 text-sm text-as-cream/75">
-                  {s.title}
-                </Link>
+              {groups.map((g) => (
+                <div key={g.title}>
+                  <MobileSub>{g.title}</MobileSub>
+                  {g.slugs.map((slug) => bySlug[slug] && <MobileLink key={slug} to={`/sectores/${slug}`}>{bySlug[slug].title}</MobileLink>)}
+                </div>
               ))}
             </MobileAccordion>
 
-            {simpleLinks.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className={`py-3 text-base font-medium border-b border-white/5 ${
-                  path === l.to ? 'text-as-lime' : 'text-as-cream/85'
-                }`}
-              >
-                {t.nav[l.key]}
-              </Link>
-            ))}
+            <Link to="/lumen" className={`py-3 text-base font-medium border-b border-white/5 ${active.lumen ? 'text-as-lime' : 'text-as-cream/85'}`}>
+              {t.nav.lumen}
+            </Link>
+
+            <MobileAccordion
+              label={pick('Recursos', 'Resources')}
+              openState={mobileSection === 'resources'}
+              onToggle={() => setMobileSection((s) => (s === 'resources' ? null : 'resources'))}
+            >
+              {resources.map((r) => <MobileLink key={r.to} to={r.to}>{r.title}</MobileLink>)}
+            </MobileAccordion>
+
+            <MobileAccordion
+              label={pick('Empresa', 'Company')}
+              openState={mobileSection === 'company'}
+              onToggle={() => setMobileSection((s) => (s === 'company' ? null : 'company'))}
+            >
+              {company.map((r) => <MobileLink key={r.to} to={r.to}>{r.title}</MobileLink>)}
+            </MobileAccordion>
           </nav>
           <a href={LUMEN_URL} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 py-3 text-base font-bold text-as-lime border-b border-white/5">
             {pick('Acceso Lumen', 'Lumen access')} <ExternalLink size={14} />
@@ -186,34 +279,46 @@ export default function Header() {
   )
 }
 
-function NavDropdown({ label, active, children, viewAllTo, viewAllLabel }) {
-  const [hover, setHover] = useState(false)
+// Menú desplegable: se abre al pasar el ratón, con clic/Enter/Espacio y con el teclado (foco dentro).
+// Escape lo cierra.
+function NavMenu({ label, active, children, width = 'w-72' }) {
+  const [openMenu, setOpenMenu] = useState(false)
   const timer = useRef(null)
+  const root = useRef(null)
+  const { path } = useRouter()
 
-  const onEnter = () => { clearTimeout(timer.current); setHover(true) }
-  const onLeave = () => { timer.current = setTimeout(() => setHover(false), 120) }
+  useEffect(() => { setOpenMenu(false) }, [path])
+
+  const onEnter = () => { clearTimeout(timer.current); setOpenMenu(true) }
+  const onLeave = () => { timer.current = setTimeout(() => setOpenMenu(false), 140) }
+  const onBlur = (e) => { if (!root.current?.contains(e.relatedTarget)) setOpenMenu(false) }
 
   return (
-    <div className="relative" onMouseEnter={onEnter} onMouseLeave={onLeave}>
+    <div
+      ref={root}
+      className="relative"
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+      onBlur={onBlur}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpenMenu(false) }}
+    >
       <button
+        type="button"
+        aria-expanded={openMenu}
+        aria-haspopup="true"
+        onClick={() => setOpenMenu((o) => !o)}
         className={`flex items-center gap-1 text-sm font-medium whitespace-nowrap transition-colors ${
           active ? 'text-as-lime' : 'text-as-cream/80 hover:text-as-cream'
         }`}
       >
         {label}
-        <ChevronDown size={14} className={`transition-transform ${hover ? 'rotate-180' : ''}`} />
+        <ChevronDown size={14} className={`transition-transform ${openMenu ? 'rotate-180' : ''}`} />
       </button>
 
-      {hover && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-72">
-          <div className="bg-as-black border border-white/10 rounded-2xl shadow-2xl p-2">
+      {openMenu && (
+        <div className={`absolute top-full left-1/2 -translate-x-1/3 pt-3 ${width} max-w-[calc(100vw-2rem)]`}>
+          <div className="bg-as-black border border-white/10 rounded-2xl shadow-2xl">
             {children}
-            <Link
-              to={viewAllTo}
-              className="flex items-center justify-center gap-1.5 mt-1 text-xs font-bold text-as-lime px-4 py-3 rounded-xl hover:bg-white/5 transition"
-            >
-              {viewAllLabel}
-            </Link>
           </div>
         </div>
       )}
@@ -221,16 +326,38 @@ function NavDropdown({ label, active, children, viewAllTo, viewAllLabel }) {
   )
 }
 
-function DropdownItem({ to, icon: Icon, title }) {
+function ColTitle({ children }) {
+  return <p className="px-4 pt-2 pb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-as-cream/40">{children}</p>
+}
+
+function MenuItem({ to, icon: Icon, title, hint, compact }) {
   return (
-    <Link
-      to={to}
-      className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/5 transition group"
-    >
-      {Icon && <Icon size={17} className="text-as-lime/80 shrink-0" strokeWidth={1.75} />}
-      <span className="text-sm text-as-cream/85 group-hover:text-as-cream">{title}</span>
+    <Link to={to} className={`flex items-start gap-3 px-4 ${compact ? 'py-2' : 'py-2.5'} rounded-xl hover:bg-white/5 focus-visible:bg-white/5 transition group`}>
+      {Icon && <Icon size={17} className="text-as-lime/80 shrink-0 mt-0.5" strokeWidth={1.75} />}
+      <span className="min-w-0">
+        <span className="block text-sm text-as-cream/90 group-hover:text-as-cream">{title}</span>
+        {hint && <span className="block text-xs text-as-cream/45 leading-snug mt-0.5">{hint}</span>}
+      </span>
     </Link>
   )
+}
+
+function PanelFooter({ to, children }) {
+  return (
+    <div className="border-t border-white/10 px-3 py-1">
+      <Link to={to} className="flex items-center justify-center gap-1.5 text-xs font-bold text-as-lime px-4 py-3 rounded-xl hover:bg-white/5 transition">
+        {children}
+      </Link>
+    </div>
+  )
+}
+
+function MobileSub({ children }) {
+  return <p className="pt-2 pb-0.5 text-[11px] font-bold uppercase tracking-[0.18em] text-as-cream/40">{children}</p>
+}
+
+function MobileLink({ to, children }) {
+  return <Link to={to} className="block py-2 text-sm text-as-cream/75">{children}</Link>
 }
 
 function MobileAccordion({ label, openState, onToggle, children, viewAllTo, viewAllLabel }) {
@@ -238,6 +365,7 @@ function MobileAccordion({ label, openState, onToggle, children, viewAllTo, view
     <div className="border-b border-white/5">
       <button
         onClick={onToggle}
+        aria-expanded={openState}
         className="w-full flex items-center justify-between py-3 text-base font-medium text-as-cream/85"
       >
         {label}
@@ -246,9 +374,11 @@ function MobileAccordion({ label, openState, onToggle, children, viewAllTo, view
       {openState && (
         <div className="pb-3 pl-3 border-l border-white/10 ml-1 mb-2">
           {children}
-          <Link to={viewAllTo} className="block py-2 text-sm font-bold text-as-lime">
-            {viewAllLabel}
-          </Link>
+          {viewAllTo && (
+            <Link to={viewAllTo} className="block py-2 text-sm font-bold text-as-lime">
+              {viewAllLabel}
+            </Link>
+          )}
         </div>
       )}
     </div>

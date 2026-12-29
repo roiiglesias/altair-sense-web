@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import CtaStrip from './components/CtaStrip.jsx'
 import QuickContact from './components/QuickContact.jsx'
+import SearchDialog from './components/SearchDialog.jsx'
 
 import Home from './pages/Home.jsx'
 import Soluciones from './pages/Soluciones.jsx'
@@ -69,6 +70,7 @@ function Shell() {
       <CtaStrip />
       <Footer />
       <QuickContact />
+      <SearchDialog />
     </div>
   )
 }
