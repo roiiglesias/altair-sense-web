@@ -9,6 +9,7 @@ import Cover from '../components/Cover.jsx'
 import { readingMinutes } from '../lib/markdown.js'
 import { ArrowRight, BookOpen, Bell, Clock, FileDown, Loader2, Trophy } from 'lucide-react'
 import { openSubscribe } from '../lib/links.js'
+import NotFound from './NotFound.jsx'
 
 const CASE_STUDY_CATEGORY = 'caso-exito'
 
@@ -59,6 +60,9 @@ export default function KnowledgeBase({ tab = 'articulos' }) {
   }
   const tabInfo = INFO[tab] || INFO.articulos
 
+  // Sin ningún caso de éxito publicado, ese apartado no existe (ni pestaña ni URL).
+  if (tab === 'casos' && caseStudies !== null && caseStudies.length === 0) return <NotFound />
+
   return (
     <div>
       <Seo title={tabInfo.seoTitle} description={tabInfo.description} path={tabInfo.path} />
@@ -80,7 +84,9 @@ export default function KnowledgeBase({ tab = 'articulos' }) {
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="flex gap-2 mb-12 border-b border-as-stone">
             <TabLink to="/knowledge-base" active={tab === 'articulos'}>{pick('Artículos', 'Articles')}</TabLink>
-            <TabLink to="/knowledge-base/casos-de-exito" active={tab === 'casos'}>{pick('Casos de éxito', 'Case studies')}</TabLink>
+            {caseStudies?.length > 0 && (
+              <TabLink to="/knowledge-base/casos-de-exito" active={tab === 'casos'}>{pick('Casos de éxito', 'Case studies')}</TabLink>
+            )}
             <TabLink to="/knowledge-base/descargables" active={tab === 'descargables'}>{pick('Descargables', 'Downloads')}</TabLink>
           </div>
 

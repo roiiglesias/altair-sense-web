@@ -76,7 +76,9 @@ export default function SearchDialog() {
     if (!open) return []
     const base = buildStaticIndex(pick)
     if (!remote) return base
-    return [...base, ...articlesToIndex(remote.kb, 'kb', lang, pick), ...articlesToIndex(remote.news, 'news', lang, pick)]
+    const hasCases = remote.kb.some((a) => a.category === 'caso-exito')
+    const cases = hasCases ? [{ type: pick('Página', 'Page'), title: pick('Casos de éxito', 'Case studies'), desc: pick('Proyectos reales y resultados', 'Real projects and results'), to: '/knowledge-base/casos-de-exito', hay: 'casos de exito case studies knowledge base', hayDesc: '' }] : []
+    return [...base, ...cases, ...articlesToIndex(remote.kb, 'kb', lang, pick), ...articlesToIndex(remote.news, 'news', lang, pick)]
   }, [open, remote, lang, pick])
 
   const results = useMemo(() => searchIndex(index, q), [index, q])

@@ -8,7 +8,7 @@ const enPath = (p) => buildUrl(p, 'en')
 
 const STATIC = [
   ['/', '1.0'], ['/soluciones', '0.9'], ['/sectores', '0.9'], ['/servicios', '0.9'], ['/lumen', '0.9'],
-  ['/noticias', '0.7'], ['/knowledge-base', '0.7'], ['/knowledge-base/casos-de-exito', '0.6'], ['/knowledge-base/descargables', '0.6'], ['/partners', '0.7'], ['/seguridad', '0.7'], ['/nosotros', '0.7'], ['/contacto', '0.7'],
+  ['/noticias', '0.7'], ['/knowledge-base', '0.7'], ['/knowledge-base/descargables', '0.6'], ['/partners', '0.7'], ['/seguridad', '0.7'], ['/nosotros', '0.7'], ['/contacto', '0.7'],
   ['/aviso-legal', '0.2'], ['/privacidad', '0.2'], ['/cookies', '0.2']
 ]
 
@@ -33,11 +33,23 @@ async function fetchSlugs(table, dateField) {
   }
 }
 
+// ¿Hay algún caso de éxito publicado? Solo entonces existe su apartado.
+async function hasCaseStudies() {
+  const url = process.env.VITE_SUPABASE_URL
+  const key = process.env.VITE_SUPABASE_ANON_KEY
+  if (!url || !key) return false
+  try {
+    const r = await fetch(`${url}/rest/v1/kb_articles?select=slug&category=eq.caso-exito&is_published=eq.true&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
+    return r.ok && (await r.json()).length > 0
+  } catch { return false }
+}
+
 export default async function handler(req, res) {
-  const [news, kb] = await Promise.all([fetchSlugs('news_posts', 'published_at'), fetchSlugs('kb_articles', 'published_at')])
+  const [news, kb, cases] = await Promise.all([fetchSlugs('news_posts', 'published_at'), fetchSlugs('kb_articles', 'published_at'), hasCaseStudies()])
 
   const urls = [
     ...STATIC,
+    ...(cases ? [['/knowledge-base/casos-de-exito', '0.6']] : []),
     ...SECTOR_SLUGS.map((s) => [`/sectores/${s}`, '0.8']),
     ...Object.keys(SERVICE_EN_SLUGS).map((s) => [`/servicios/${s}`, '0.8']),
     ...news.map(([s, d]) => [`/noticias/${s}`, '0.6', d]),

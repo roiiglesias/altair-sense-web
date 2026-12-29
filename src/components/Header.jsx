@@ -46,7 +46,7 @@ export default function Header() {
 
   const resources = [
     { to: '/noticias', icon: Newspaper, title: t.nav.news, hint: pick('Novedades y RetailConnect', 'Updates and RetailConnect') },
-    { to: '/knowledge-base', icon: BookOpen, title: t.nav.kb, hint: pick('Guías, casos de éxito y descargables', 'Guides, case studies and downloads') }
+    { to: '/knowledge-base', icon: BookOpen, title: t.nav.kb, hint: pick('Guías y descargables', 'Guides and downloads') }
   ]
   const company = [
     { to: '/nosotros', icon: Users, title: t.nav.about, hint: pick('Quiénes somos y cómo trabajamos', 'Who we are and how we work') },

@@ -58,7 +58,7 @@ export default function SubscribeDialog() {
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="w-11 h-11 rounded-lg bg-as-lime/15 flex items-center justify-center"><Mail size={20} className="text-as-lime" /></div>
             <h2 className="font-display font-extrabold text-2xl">{pick('Recibe nuestras guías', 'Get our guides')}</h2>
-            <p className="text-sm text-as-cream/70">{pick('Un aviso por email cuando publiquemos una guía, un caso de éxito o un descargable nuevo en Knowledge Base. Sin spam.', 'An email alert when we publish a new guide, case study or download in Knowledge Base. No spam.')}</p>
+            <p className="text-sm text-as-cream/70">{pick('Un aviso por email cuando publiquemos una guía o un descargable nuevo en Knowledge Base. Sin spam.', 'An email alert when we publish a new guide or download in Knowledge Base. No spam.')}</p>
 
             <label className="block">
               <span className="sr-only">Email</span>
